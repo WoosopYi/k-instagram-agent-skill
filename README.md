@@ -1,338 +1,266 @@
-# The Instagram agent skill
+# k-instagram-agent-skill
 
-Thirteen Claude skills that run an Instagram account. Free, MIT, no signup, no
-API key, nothing to connect.
+한국어로 인스타그램을 운영하는 사람을 위한 AI 에이전트 스킬 13종입니다. Claude Code와 Codex에서 씁니다. 무료이고, 가입도 API 키도 연결할 것도 없습니다.
 
-One of them writes your Reels off 26 hook formulas and scores the hook before
-you waste a take on it. One goes and finds the reels that are actually working
-in your niche and ranks them by how far each beat its own account. One writes
-the caption and shows you exactly what the feed shows before the "... more".
-One scores your profile out of 100 and rewrites what lost points. One plans the
-week.
+릴스 훅을 31개 공식으로 쓰고 찍기 전에 채점합니다. 대본을 초 단위 시간표로 바꾸고, 캡션이 피드에서 '더 보기' 앞에 얼마나 보이는지 한글 폭으로 계산합니다. 광고·협찬 표기가 제자리에 있는지 점검하고, 글에서 AI 티를 걷어 냅니다. 올린 게시물의 인사이트로 무엇이 통했는지 계산합니다.
 
-And one is the humanizer, which is the reason the rest are usable. It strips
-the em dashes, the slop vocabulary and the invisible watermark characters out
-of a draft, then scores what is left against a five-check panel before you ever
-see it.
+**게시는 사용자가 합니다.** 이 스킬들은 쓰고 계산할 뿐, 인스타그램에 아무것도 올리지 않습니다.
 
-**Nothing gets posted until you say yes.** These skills write. You post.
+## 원본과 무엇이 다른가
 
-## Install
+Jake Schincariol의 [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)(MIT)을 바탕으로 했습니다. 원본은 잘 만든 묶음입니다. 승인 없이는 아무것도 올리지 않는 설계, 숫자를 지어내지 않는 원칙, 조회수가 아니라 '그 계정 평소 대비 몇 배'로 보는 관점, 자기 채점기의 한계를 측정해서 밝히는 태도가 그렇습니다. 그 뼈대는 그대로 두었습니다.
 
-Paste this into Claude:
+다만 한국어로 쓰는 일반 사용자에게는 막히는 데가 많았습니다. 원본 도구에 한국어 글을 넣어 보면 이렇게 나옵니다.
 
-```
-https://github.com/Jakeschincariol/instagram-agent-skill
+| 원본 도구에 넣은 한국어 | 원본 결과 | 이 판 결과 |
+|---|---|---|
+| 훅 "3D 모델 하나로 분해도 영상을 만들었습니다" | **1단어, 말하는 데 0.4초** (영문과 숫자만 단어로 셈) | 17음절, 어절 6개, 약 3.7초 |
+| 다섯 줄짜리 릴스 자막 (`examples/cards.txt`) | **6단어, 전체 2.2초** | 말없는 릴스로 7.7초 (읽기 속도 기준) |
+| 해시태그 `#수플레팬케이크 #홈카페 #브런치 #pancake #recipe` | **2개**로 셈 (한글 태그를 못 읽음) | 5개 |
+| "댓글에 ‘수플레’를 남겨 주시면 DM으로 보내 드립니다" | **요청 0개** | 요청 1개, 키워드 ‘수플레’ |
+| "안녕하세요 여러분, 오늘은 견적서 쓰는 법을 알려 드리려고 합니다" | 탈락 사유 없음 (인사말을 못 알아봄) | 탈락 사유 두 개 (인사, 서론) |
+| 한국어 캡션의 ‘키워드’ 따옴표 | 곧은 따옴표로 **바꿔 버림** | 그대로 둠 (맞춤법에 맞는 부호) |
+| 해시태그 5개(인스타그램 한도 안) | '도배'로 잡고 "Three hashtags. LinkedIn stopped rewarding the wall."을 띄움 (버그) | 6개 이상만 잡음 |
 
-Install this skill, then confirm /ig-reel works.
-```
+그래서 이렇게 고쳤습니다.
 
-Or do it yourself, in Claude Code:
+- **도구 5종 모두 한국어로 셉니다.** 음절과 어절, 한국어 수량 표현(세 가지, 두 배, 1,800만 원, 열흘), 조사를 뗀 낱말 비교, 한글 해시태그, 한국어 요청 문구, 화면 폭(한글은 영문의 두 배). 영어 글은 원본 규칙 그대로입니다.
+- **훅 공식 31개.** 원본 26개를 한국어로 옮기고, 한국 숏폼에서 흔한 다섯 개(아직도, 현직자가 알려 주는, ~하는 사람 특징, 나만 알고 싶은, 모르면 손해)를 더했습니다. 공식마다 한국어 판별식이 있고, 원본 영어 판별식도 함께 보존했습니다.
+- **말없는 릴스.** 얼굴도 목소리도 없이 자막·화면 녹화·제품 컷으로 만드는 릴스를 따로 다룹니다(`beats.py --silent`, 자막 읽기 속도 기준).
+- **한국 상황.** 광고·협찬 표기 위치(공정위 추천·보증 심사지침), 비즈니스 계정 음원 제한, 존댓말·반말과 호칭을 정하는 말투 프로필, 카카오톡 채널·네이버 예약 같은 링크, 3:4 그리드.
+- **새 도구 2종.** 인사이트 표로 사후 점검을 계산하는 `insights.py`, CapCut·Canva에 얹는 안전 영역 가이드를 만드는 `safezone.py`.
+- **Claude Code와 Codex 둘 다.** Codex용 `AGENTS.md`와 설치 방법을 넣었습니다. 데이터 폴더도 특정 앱에 묶이지 않게 `~/.k-instagram/`로 옮겼습니다.
+- **Windows와 엑셀.** 한국어 Windows 콘솔에서 글자가 깨지지 않고, 엑셀이 저장한 CSV(UTF-8 BOM, CP949)를 읽습니다.
+- **테스트 31개**와 GitHub Actions.
 
-```bash
-git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
-cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
-```
+## 설치
 
-Or as a plugin:
-
-```
-/plugin marketplace add Jakeschincariol/instagram-agent-skill
-/plugin install instagram-agent
-```
-
-Project-local instead of global: copy the same folders into your repo's
-`.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top
-of a chat and it runs as a mode. You lose the five Python tools, which is most
-of the point of `/ig-reel` and `/ig-human`, but the rest works.
-
-Then spend ten minutes on `templates/voice.md`. Copy it to
-`~/.claude/instagram/voice.md` and fill it in, or send Claude three of your own
-reels and say "write my voice.md from these". Every skill reads that file. It
-matters more here than on other platforms, because you have to say the words
-out loud.
-
-## The thirteen
-
-| command | what it does |
-| --- | --- |
-| `/ig-reel` | One idea into a Reel. Three hooks from [26 formulas](skills/ig-reel/hooks.json), scored, then the script, the on-screen text and a timed beat sheet. |
-| `/ig-viral` | Goes and finds what is working in your niche, ranks it by multiple over each account's own median, names the formula, writes the swipe file. |
-| `/ig-caption` | The caption, linted. Shows you the 125 characters the feed actually shows before the tap. |
-| `/ig-carousel` | Swipe posts. The cover that earns the swipe, slide copy, and the 1080x1350 files. |
-| `/ig-story` | The daily story sequence, which sticker does which job, and the DM funnel that starts with them moving first. |
-| `/ig-profile` | Scores your profile against a [12-part rubric](skills/ig-profile/rubric.json) out of 100, then rewrites in fix-first order. |
-| `/ig-plan` | The week. What to post, which format, when, and the 10 accounts to engage with. |
-| `/ig-human` | The humanizer. Two scripts that actually run. See below. |
-| `/ig-comment` | Comments on other people's posts. Nine types, picked by what the post actually is. Never "🔥🔥🔥". |
-| `/ig-reply` | The thread under your own post. Sorts into keyword / lead / substance / question / support / noise, then writes in that order. |
-| `/ig-dm` | The keyword delivery, the first message, the collab pitch, and the two follow-ups. Two. |
-| `/ig-repurpose` | One video, podcast or newsletter into a week of reels and carousels that each stand alone. |
-| `/ig-audit` | Post-mortem on what you already posted. Ranks by outlier multiple and sends per reach, not views. |
-
-## The five tools that actually run
-
-No dependencies, no network, nothing uploaded. They run on your machine, on
-your text.
-
-### Hooks
+### Claude Code
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your options
-python3 beats.py script.txt --target 30     # time it before you shoot it
+git clone https://github.com/WoosopYi/k-instagram-agent-skill.git
+cp -r k-instagram-agent-skill/skills/kig-* ~/.claude/skills/
+```
+
+플러그인으로:
+
+```
+/plugin marketplace add WoosopYi/k-instagram-agent-skill
+/plugin install k-instagram-agent
+```
+
+한 프로젝트에서만 쓰려면 같은 폴더들을 그 프로젝트의 `.claude/skills/`에 복사합니다.
+
+### Codex
+
+```bash
+git clone https://github.com/WoosopYi/k-instagram-agent-skill.git
+mkdir -p ~/.codex/skills
+cp -r k-instagram-agent-skill/skills/kig-* ~/.codex/skills/
+```
+
+이 저장소 폴더에서 Codex를 열면 `AGENTS.md`가 스킬 사용법을 알려 줍니다.
+
+### 그 밖의 AI
+
+`SKILL.md` 하나를 대화 맨 위에 붙여 넣으면 그 모드로 동작합니다. 이때는 Python 도구를 못 쓰니 `/kig-reel`, `/kig-caption`, `/kig-human`의 핵심이 빠집니다. 나머지는 됩니다.
+
+### 준비물
+
+Python 3.9 이상만 있으면 됩니다. 도구는 표준 라이브러리만 쓰고 인터넷에 접속하지 않습니다. Windows에서는 명령의 `python3`를 `python`으로 바꿉니다.
+
+## 처음 10분
+
+`templates/voice.md`를 `~/.k-instagram/voice.md`로 복사해 채웁니다. 존댓말 수준, 보는 사람을 부르는 말, 얼굴과 목소리를 쓰는지, 절대 안 쓰는 말, 그리고 릴스에 써도 되는 진짜 숫자를 적습니다. 모든 스킬이 이 파일을 읽습니다. 직접 채우기 싫으면 내 릴스나 캡션 세 개를 주고 "이걸로 내 voice.md 써줘"라고 하면 됩니다.
+
+데이터 폴더는 환경 변수 `K_INSTAGRAM_HOME`으로 바꿀 수 있습니다.
+
+## 13종
+
+| 명령 | 하는 일 |
+|---|---|
+| `/kig-reel` | 아이디어 하나를 릴스로. 공식 31개에서 훅 셋을 뽑아 채점하고, 대본(또는 화면 문구), 시간표, 안전 영역까지 |
+| `/kig-viral` | 내 분야에서 통하는 릴스를 '그 계정 평소 대비 몇 배'로 순위 매기고, 공식을 짚어 참고 파일로 |
+| `/kig-caption` | 캡션 쓰기와 점검. '더 보기' 앞 부분(한글 폭), 해시태그 5개, 요청 하나, 댓글 키워드, 광고 표기 |
+| `/kig-carousel` | 카드뉴스. 넘기게 하는 표지, 장마다 한 생각, 저장되는 요약 장, 1080×1440 |
+| `/kig-story` | 하루치 스토리와 스티커 쓰임, 보는 사람이 먼저 말을 거는 DM 흐름 |
+| `/kig-profile` | 프로필 12개 항목 100점 채점, 잃은 점수 순서대로 고쳐 쓰기 |
+| `/kig-plan` | 일주일 계획. 무엇을, 어떤 형식으로, 언제, 어떤 계정 10곳과 교류할지 |
+| `/kig-human` | AI 티 걷어 내기. 번역투, 이중 피동, 상투어, 서론·맺음말, 보이지 않는 문자 |
+| `/kig-comment` | 남의 게시물에 다는 댓글 아홉 종류. "좋은 정보 감사합니다"는 쓰지 않는다 |
+| `/kig-reply` | 내 게시물 댓글을 여섯 칸으로 나누고 답할 가치 순서로 답글 |
+| `/kig-dm` | 키워드 자료 DM, 첫 메시지, 협업 제안, 후속 연락 두 번 |
+| `/kig-repurpose` | 유튜브·블로그·강의 하나를 혼자 서는 릴스와 캐러셀 일주일 치로 |
+| `/kig-audit` | 올린 게시물 사후 점검. 평소 대비 배수, 공유율, 3초 유지율, 훅 문제와 프로필 문제 구분 |
+
+## 직접 돌아가는 도구 7종
+
+모두 내 컴퓨터에서, 내 글로만 돕니다. 아무것도 보내지 않습니다.
+
+### 훅 채점
+
+```bash
+python3 skills/kig-reel/hookscore.py examples/hooks.txt
 ```
 
 ```
-HOOK RANKING
+훅 순위
 ==============================================================================
-->  85.6 STRONG  Nobody tells you that your first 30 reels are supposed to f...
-        weakest: SPECIFICITY (75)
-    81.4 STRONG  I lost $18,000 because of one missing contract.
-        weakest: ADDRESS (70)
-    54.4 OK      Stop scrolling if you want to grow on Instagram in 2026 🔥
-        weakest: STAKES (70)
-        dealbreaker: Opens with "stop scrolling". Asking for attention proves
-                     you have not earned it.
-     9.6 WEAK    Hey guys, today I wanted to talk about content strategy
-        weakest: FRONTLOAD (0)
-        dealbreaker: Greeting. Nobody came to the feed to be greeted.
+->  84.3 강함  계약서 한 줄을 안 써서 1,800만 원을 날렸습니다
+        가장 약한 기준: 말 걸기 (70)
+    62.6 보통  다섯 시간 걸리던 견적서, 이제 20분이면 끝납니다
+        가장 약한 기준: 말 걸기 (35)
+    37.8 약함  견적서 양식, 그대로 가져가세요
+        가장 약한 기준: 구체성 (15)
+     0.0 약함  안녕하세요 여러분, 오늘은 견적서 쓰는 법을 알려 드리려고 ...
+        가장 약한 기준: 앞배치 (0)
+        탈락 사유: 인사로 시작한다. 피드에 인사받으러 온 사람은 없다.
+        탈락 사유: 영상 서론이다. 지우고 결과부터 시작한다.
 ```
 
-`beats.py` estimates how long each line takes to say, stacks them into
-timecodes, and flags the four things that kill a Reel in the edit: a hook that
-runs past three seconds, a beat long enough for the viewer to leave, a run of
-lines with nothing concrete in them, and no loop back to the first line.
+길이, 구체성(숫자·이름), 긴장감(손해·금지·비밀·전후 변화), 앞배치, 말 걸기를 봅니다. 한국어는 주어를 자주 빼기 때문에 '날렸습니다' 같은 지난 일 문장은 1인칭 경험담으로 봅니다.
 
-```
-BEAT SHEET  ·  73 words  ·  ~26.6s at 165 wpm  ·  target 30.0s
-========================================================================
-  0:00.0   2.9s  HOOK    I lost $18,000 because of one missing contract.
-  0:02.9  14.6s  MID     Here is the exact clause I now put in every single...
-                         ^ 14.6s on one beat
-  0:17.4   2.9s          Section 4. Payment on delivery, not on approval.
-  0:20.4   2.9s          Approval is a feeling. Delivery is a date.
-  0:23.3   3.3s  CTA     That one word change is worth $18,000 to me.
-------------------------------------------------------------------------
-  - Beat 2 runs past 4s. Either split the line or change what is on screen
-    inside it. A static frame is where people leave.
-  - Loops: the last beat repeats "$18,000" from the hook. Second watches are
-    free reach.
-  - 3.5s under target. Either add 9 words or shoot it short. Short is usually
-    right.
-```
-
-### The caption
+### 시간표
 
 ```bash
-python3 caption.py caption.txt --keywords "client contracts,freelance pricing"
+python3 skills/kig-reel/beats.py examples/script.txt --target 30          # 말하는 릴스
+python3 skills/kig-reel/beats.py examples/cards.txt --silent --target 12  # 말없는 릴스
 ```
 
-Instagram gives a caption about 125 characters in the feed and hides the rest
-behind a tap. Almost every caption that fails, fails there. So the first thing
-this prints is that window, as a box, the way a scrolling stranger reads it:
+```
+비트 시트 · 말하는 릴스 · 비트 7개 · 약 28.6초 · 분당 330음절 / 165단어 · 목표 30초
+============================================================================
+  0:00.0   4.0초  훅      계약서 한 줄을 안 써서 1,800만 원을 날렸습니다.
+                          ^ 훅이 4.0초, 3초를 넘는다
+  0:04.0   7.3초          작업은 다 끝냈는데, 열흘 뒤에 클라이언트가 …
+                          ^ 한 비트에 7.3초
+  ...
+  - 고리: 마지막 비트에 훅의 낱말이 다시 나온다(계약서). 다시보기는 공짜 도달이다.
+```
+
+3초 넘는 훅, 4초 넘게 같은 화면, 숫자 없는 비트가 이어지는 구간, 마지막 요청이 없는 경우, 고리(마지막에 훅의 낱말을 되받기)를 짚습니다. 조사를 떼고 비교하므로 '계약서를'과 '계약서'를 같은 낱말로 봅니다.
+
+### 캡션 점검
+
+```bash
+python3 skills/kig-caption/caption.py examples/caption.txt --keywords "수플레 팬케이크,홈 카페" --keyword 수플레
+```
 
 ```
-  WHAT THE FEED SHOWS
+  피드에 보이는 부분
   +------------------------------------------------------+
-  | I lost $18,000 because of one missing clause in a    |
-  | contract, and the worst part is that I had read the  |
-  | thing twice before I si                              |
-  +-------------------------------------------- ... more +
-
-  PASS  LENGTH            389 / 2200 characters
-  WARN  FIRST LINE        133 characters, so it gets cut at 125 mid-thought
-  PASS  HOOK IS CONCRETE  2 numbers or names in the visible window
-  PASS  HASHTAGS          3 tags: #freelance #contracts #agencyowner
-  PASS  ONE ASK           one call to action: comment a keyword
-  WARN  SEARCH TERMS      1/2 present. Missing: client contracts
+  | 주말 브런치로 만든 수플레 팬케이크예요 ☺️ 반죽에      |
+  | 머랭을 세 번 나눠 넣는 게 핵심!                      |
+  ...
+  실패  해시태그        6개. 인스타그램 한도 5개를 넘는다. 주제를 말하는 것만 남긴다 (#맞팔, #일상부터 뺀다)
+  주의  링크            1개. 캡션 링크는 눌리지 않는다. 프로필 링크, 스토리 링크, DM으로 옮긴다
+  통과  댓글 키워드     '수플레' 한 낱말, 치기 쉽다
+  실패  광고 표기       '광고·협찬' 표기가 '더 보기' 뒤에 숨어 있다. 첫 줄 맨 앞에 한국어로 쓴다
+  통과  검색어          2/2개 있음 … 띄어쓰기만 다름: 홈 카페
 ```
 
-It enforces the current hashtag cap, which is **five per post**, not thirty.
-Instagram cut it on 18 December 2025.
-
-### The humanizer
+### AI 티 걷어 내기
 
 ```bash
-python3 humanize.py draft.txt --report      # clean it, show every change
-python3 detect.py draft.txt                  # score it, five checks
-python3 detect.py before.txt after.txt       # prove the delta
+python3 skills/kig-human/humanize.py examples/ai-caption.txt -o clean.txt --report
+python3 skills/kig-human/detect.py examples/ai-caption.txt clean.txt
 ```
 
-**What comes out automatically:**
-
-- **Invisible characters.** Zero-width spaces and joiners, word joiners, soft
-  hyphens, byte-order marks, Unicode tag characters, invisible separators,
-  non-breaking and narrow spaces. Your keyboard does not make these. They
-  survive copy-paste and they are invisible in every editor you own.
-- **Typography.** Em dash to comma, en dash to hyphen, curly quotes to
-  straight, ellipsis to three dots, and the orphaned punctuation that leaves.
-- **The lexicon.** 154 stock words and phrases with plain-English replacements.
-  The last block of it is Instagram-specific: "stop scrolling", "in today's
-  video", "follow for more", "tag someone who needs this", "the algorithm
-  loves", "run don't walk". It lives in
-  [`slop.json`](skills/ig-human/slop.json) and it is meant to be edited.
-
-**What gets flagged instead of fixed:** "It's not just X, it's Y", rule-of-three
-triads, the video preamble, emoji bullet lists, three shouted words in a row,
-hashtag walls, reflex follow bait, uniform sentence length. Changing the shape
-of a sentence needs judgement, so those come back for a rewrite rather than
-getting mangled by a regex.
-
-Run against a caption written to be as bad as possible:
-
-```
-  BURSTINESS    ###################.....  78.4
-  SPECIFICITY   #############...........  53.6    3.4 concrete markers per 100 words
-  SLOP DENSITY  ........................   0.0    20 stock terms, 23.0 per 100 words
-  FINGERPRINT   ################........  68.7    1 em dash
-  VOICE         #################.......  70.0    9 structural tells
-  ------------------------------------------------------------
-  HUMAN SCORE   ########................  32.5   FLAGGED
-```
-
-After `humanize.py`, with the flagged structures still unrewritten:
-
-```
-  HUMAN SCORE   ###################.....  79.7   PASS    (+47.2)
-```
-
-### The swipe file
+자동으로 고치는 것은 뜻이 바뀌지 않는 것뿐입니다. 보이지 않는 문자, em dash, 이중 피동('되어지고' → '되고'), '~하도록 하겠습니다'. 나머지(번역투, 상투어, 서론·맺음말, '단순히 X가 아니라 Y', 종결어미가 모두 같은 글)는 표시만 하고 사람이 고칩니다.
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 skills/kig-human/detect.py examples/ai-caption.txt examples/human-caption.txt
 ```
 
-Raw views are not evidence. A 2,000,000-follower account doing 400,000 views
-had a quiet Tuesday. A 4,000-follower account doing 400,000 views found
-something. `swipe.py` ranks on the multiple over each account's own median,
-names the hook formula, and prints what separates the top third from the
-bottom third.
-
 ```
-SWIPE FILE  ·  4 reels  ·  4 accounts  ·  baseline: account median
-==============================================================================
-    60.0x  hook  57  #9  The Steal              @c                 180,000
-           "steal this four line follow up it took me two years"
-    37.5x  hook  86  #3  Nobody Tells You       @a                 412,000
-           "nobody tells you that your first 30 reels are supposed to flop"
-     1.3x  hook  13  -   unclassified           @b               1,200,000
-           "in this video I am going to show you my morning routine"
+  24.2 의심  ->  79.8 통과   (+55.6)
 ```
 
-## What I actually measured, which is the part worth reading
+일부러 AI처럼 쓴 캡션(`ai-caption.txt`)은 상투어 19개, 구조 흔적 13개로 24점, 숫자와 사정이 구체적인 캡션(`human-caption.txt`)은 80점입니다.
 
-I did not want to publish a hook scorer on the claim that it feels right, so I
-tested it. The corpus is **74 real short-form hooks**: the first three seconds
-of the auto-caption track from the top eight and bottom eight performing shorts
-on each of five channels, view counts from 931 to 550,000.
+### 참고 릴스 순위
 
-They are YouTube Shorts rather than Reels, because Instagram does not hand you
-view counts you can collect without logging into somebody's account, and
-scraping it would violate the Terms this repo tells you not to violate. The
-hook grammar is the same and the sourcing is public. That is a real limitation
-and it is stated here rather than buried.
-
-**Three results, two of them uncomfortable:**
-
-**1. It catches bad hooks well.** Against ten hooks written deliberately badly,
-AUC 0.83, and nine of the ten scored below the median of the real corpus. If
-your hook opens on a greeting, a preamble or nothing concrete, this tells you.
-
-**2. It does not pick winners.** Separating a good creator's hits from that
-same creator's misses: **AUC 0.56, where 0.50 is a coin flip.** Of the five
-checks, only SPECIFICITY separated the bands meaningfully, by 60 points of
-median. STAKES and ADDRESS had identical medians in both bands, which means on
-this corpus they measured nothing.
-
-So the honest use is: kill the obviously weak hooks before you shoot them, then
-trust your own retention graph. Nothing that reads text can tell you which of
-two decent hooks will travel, because that is decided by your face, your edit,
-your audio and who Instagram shows it to.
-
-**3. The formula classifier was broken and the test is what caught it.** The
-`match` regexes in `hooks.json` were written off my own templates, and they
-named **8%** of real hooks. People do not speak in templates. Rewriting them
-against actual transcribed speech took it to **49%**, and four formulas went
-into the set because they kept appearing and were not there: Contrarian Flip,
-The Statistic, The Reveal, Someone Else's Result, plus The Superlative. On the
-other 51% it abstains, which is correct: a lot of short-form is podcast clips
-that have no hook formula at all.
-
-One fixed bug worth naming: `SPECIFICITY` only counted digits, so "zero
-dollars" and "three marketing books" scored as having nothing concrete in them.
-Spoken hooks say their numbers out loud.
-
-If you re-run this on a bigger or cleaner corpus and get a different answer, I
-would rather know. The measurement script is not in the repo because it depends
-on `yt-dlp`, but the method is four lines and is written out in
-[`/ig-viral`](skills/ig-viral/SKILL.md).
-
-## The fine print, which is the honest part
-
-**These skills do not post to Instagram.** There is a real Content Publishing
-API for Professional accounts, and it needs a Meta developer app, a linked
-Page, a long-lived token and app review, which is not a thing a skill can hand
-you. Everything else people use to automate posting, commenting, following or
-DMing is browser automation or a third-party tool, and both violate
-[Instagram's Terms of Use](https://help.instagram.com/581066165581870) and get
-accounts action-blocked. So every skill here ends the same way: a copy-ready
-block, and you post it. That is not a limitation bolted on afterwards, it is
-the design, and it is why the approval gate is real rather than a setting.
-
-The one exception is keyword auto-replies in DMs, which Instagram supports
-through its own tools and approved partners, and which only fire after somebody
-comments first. `/ig-dm` says where that line is.
-
-**`/ig-viral` reads, it does not scrape.** Ten accounts, a dozen reels each, at
-human speed, with you driving your own browser. It never asks for your password
-and never logs in as you. Automated collection at volume is the thing that gets
-accounts restricted, and a crawler is not what this is.
-
-**The five detection checks are local heuristics, not detector APIs.** They are
-modelled on the signals public detectors key on and they run entirely on your
-machine. They are not GPTZero, Originality, Copyleaks, Winston or Turnitin,
-they do not call those services, and they cannot promise those verdicts. Fixing
-what they measure tends to move those numbers, because they are measuring the
-same underlying things. That is the whole claim. Nobody can honestly sell you
-"undetectable", and anybody who does is selling you something.
-
-**The invisible-character pass is real and it is narrow.** It removes the
-zero-width and format characters that end up in generated text and survive a
-copy-paste. That is a genuine, checkable fingerprint. It is not a claim about
-defeating a cryptographic watermarking scheme, and this repo does not make one.
-
-**Nothing here fabricates.** No invented metrics, clients or outcomes go under
-your name. If a draft needs a number you have not given, it comes back with
-`{{your number}}` in it and a flag, every time.
-
-**Platform numbers go stale.** The hashtag cap moved from 30 to 5 in December
-2025 while this repo was being written, and the linter had the old number in it
-until the fact got checked. If something here contradicts what Instagram is
-doing when you read it, Instagram is right.
-
-## Files
-
-```
-skills/ig-reel/hooks.json          26 hook formulas: template, example, on-screen line,
-                                   what it is for, how it gets ruined, and a match regex
-skills/ig-reel/hookscore.py        the five-property hook panel
-skills/ig-reel/beats.py            script to timed beat sheet
-skills/ig-caption/caption.py       the truncation preview and the caption linter
-skills/ig-human/slop.json          the lexicon: 154 terms, 18 invisible classes, 16 tells
-skills/ig-human/humanize.py        the three cleaning passes
-skills/ig-human/detect.py          the five-check panel
-skills/ig-viral/swipe.py           outlier ranking and formula classification
-skills/ig-profile/rubric.json      the 100-point profile score
-templates/voice.md                 your voice profile. Fill this in first.
+```bash
+python3 skills/kig-viral/swipe.py examples/swipe.tsv --out ~/.k-instagram/swipe.md
 ```
 
-## Credit
+```
+    37.5배  훅  81  #27 아직도             @cafe_a              41,200
+           "아직도 원두를 1kg씩 사세요?"
+    30.0배  훅  30  #28 현직자가 알려 주는 @barista_c           96,000
+```
 
-Made by Jake Schincariol, [opusjake.ai](https://opusjake.ai).
+'2.1만', '9.6만' 같은 표기도 읽고, 한국어 열 이름(계정, 팔로워, 중앙값, 조회수, 훅)을 씁니다. 예시 파일의 계정과 숫자는 가상입니다.
 
-Sibling repo, same idea for a different platform:
-[linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill).
+### 사후 점검 (새 도구)
 
-## License
+```bash
+python3 skills/kig-audit/insights.py --template > ~/.k-instagram/insights.csv
+python3 skills/kig-audit/insights.py examples/insights.csv
+```
 
-MIT. Take it, change it, ship it.
+```
+데이터가 말하는 것
+  - 3초 유지율: 상위 61% / 하위 37%. 훅이 갈랐다. 첫 2초부터 고친다.
+  - [훅] 원두 보관법: 조회가 평소보다 낮다. 훅 문제다 (3초 유지율 29%)
+  - [프로필] 아직도 1kg씩?: 밖으로는 퍼졌는데 팔로우로 이어지지 않았다. 훅이 아니라 프로필 문제다
+```
+
+엑셀이나 구글 시트로 게시물마다 한 줄씩 적어 CSV로 저장하면 됩니다. 평소 대비 배수, 공유율, 저장률, 팔로우 전환율, 3초 유지율(100 - 건너뛰기 비율)을 계산하고 형식·훅 공식·길이별로 비교합니다. 표본이 적으면 적다고 말합니다.
+
+### 안전 영역 가이드 (새 도구)
+
+```bash
+python3 skills/kig-reel/safezone.py --all -o ./guides
+```
+
+릴스, 스토리, 피드(3:4, 4:5, 1:1)용 투명 PNG를 만듭니다. 편집 프로그램 맨 위 레이어로 얹습니다. 빨강은 인스타그램 화면 요소가 덮는 곳, 노랑은 프로필 그리드(3:4)에서 잘리는 곳, 초록 테두리 안이 글자를 두는 곳입니다.
+
+## 한국에서 지킬 것
+
+- **광고·협찬 표기.** 대가를 받았으면 '광고' 또는 '협찬'을 한국어로, 캡션 첫 줄이나 영상 시작에 씁니다. '#ad'나 해시태그 묶음 속 '#협찬'으로는 부족합니다(공정거래위원회 추천·보증 심사지침). `/kig-caption --ad`가 위치를 점검합니다.
+- **자동화 금지.** 자동 게시, 자동 댓글, 자동 팔로우, 상호작용하지 않은 사람에게 DM 몰아 보내기는 인스타그램 이용약관 위반이고 계정이 제한됩니다. 댓글 키워드에 답하는 자동 응답(인스타그램 자체 기능, ManyChat 같은 승인 파트너)은 괜찮습니다.
+- **광고성 메시지.** 동의 없이 영리 목적 광고성 메시지를 보내면 정보통신망법 문제가 될 수 있습니다.
+- **음원.** 비즈니스(프로) 계정은 인기 음원을 대부분 못 씁니다.
+- **AI 표시.** AI로 만든 사실적인 영상·음성은 올릴 때 'AI 정보' 표시를 켭니다.
+
+법률 자문이 아닙니다. 애매하면 원문을 확인하세요.
+
+## 정직하게 밝혀 둘 것
+
+- **채점은 어림 규칙입니다.** 원본 저자는 영어 숏폼 훅 74개로 채점기를 시험해 밝혔습니다. 일부러 못 쓴 훅을 골라내는 건 잘했지만(AUC 0.83), 같은 크리에이터의 잘된 훅과 안 된 훅을 가려내는 건 거의 못 했습니다(AUC 0.56, 0.50이 동전 던지기). 약한 훅을 찍기 전에 거르는 데만 쓰고, 어느 쪽이 잘될지는 내 계정의 3초 유지율을 믿으세요.
+- **한국어 규칙은 아직 검증하지 않았습니다.** 실제 한국어 숏폼 데이터로 재 본 숫자가 없습니다. 더 큰 자료로 재 보고 다른 답이 나오면 이슈로 알려 주세요.
+- **어림값이 들어 있습니다.** 말 속도(분당 330음절), 자막 읽기 속도(초당 12자), 피드에서 보이는 폭(한글 약 60자), 안전 영역 픽셀은 기기·앱 버전·사람에 따라 다릅니다. 처음 한 번은 내 휴대폰과 내 목소리로 확인하고 옵션으로 맞추세요.
+- **AI 판별기가 아닙니다.** `detect.py`는 GPTZero나 KatchGPT 같은 서비스를 부르지 않고 그 판정을 약속하지 않습니다. 아무도 '판별 안 됨'을 정직하게 팔 수 없습니다.
+- **플랫폼 숫자는 바뀝니다.** 해시태그 한도는 2025년 12월에 30개에서 5개로 줄었습니다(원본 저자가 확인한 날짜). 이 문서는 2026년 12월에 썼습니다. 여기 적힌 것이 인스타그램의 지금과 다르면 인스타그램이 맞습니다.
+- **지어내지 않습니다.** 숫자, 고객, 결과를 사용자 이름으로 지어내지 않습니다. 모르는 숫자는 `{{숫자}}`로 비워 두고 묻습니다.
+
+## 파일
+
+```
+skills/kig-reel/hooks.json        훅 공식 31개: 틀, 예시, 화면 문구, 어디에 맞는지, 망치는 방식, 판별식(한국어·영어)
+skills/kig-reel/hookscore.py      훅 다섯 가지 채점 (한국어·영어)
+skills/kig-reel/beats.py          대본 → 시간표 (말하는 릴스, 말없는 릴스)
+skills/kig-reel/safezone.py       안전 영역 가이드 PNG (새 도구)
+skills/kig-caption/caption.py     캡션 점검: 한글 폭 미리보기, 해시태그, 키워드, 광고 표기
+skills/kig-human/slop.json        상투어 사전: 영어 154개(원본) + 한국어(이중 피동, 번역투, 상투어, 과장어, 구조)
+skills/kig-human/humanize.py      걷어 내기
+skills/kig-human/detect.py        다섯 가지 채점
+skills/kig-viral/swipe.py         평소 대비 배수 순위, 공식 짚기
+skills/kig-audit/insights.py      인사이트 사후 점검 (새 도구)
+skills/kig-profile/rubric.json    프로필 100점 기준
+shared/kig_text.py                한국어 세기 공통 함수 (각 스킬 폴더에 같은 사본이 있다)
+templates/voice.md                말투 프로필. 이것부터 채운다
+examples/                         예시 입력 (계정과 숫자는 가상)
+tests/                            python3 -m unittest discover -s tests
+```
+
+`shared/kig_text.py`를 고치면 `python3 scripts/sync_shared.py`로 각 스킬 폴더의 사본을 맞춥니다. 스킬 폴더 하나만 복사해 가도 도구가 돌게 하려는 구조입니다.
+
+## 라이선스
+
+MIT. 가져가서 고치고 쓰세요. 원본 저작권 표시와 이 판의 저작권 표시가 `LICENSE`에 함께 있습니다.
+
+---
+
+이 저장소는 Jake Schincariol([opusjake.ai](https://opusjake.ai))의 [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)(MIT)을 한국어 사용자에 맞게 개량한 것입니다. 스킬 13종의 구성, 승인 없이는 게시하지 않는 설계, 평소 대비 배수로 보는 관점, 훅 공식 26개, 영어 상투어 사전, 프로필 채점 기준은 원본 저자의 작업입니다. 원본의 커밋 기록도 이 저장소에 그대로 남아 있습니다. 한국어 처리, 공식 다섯 개, 말없는 릴스, 광고 표기 점검, 사후 점검·안전 영역 도구, Codex·Windows 지원, 테스트를 더한 것은 [WoosopYi](https://github.com/WoosopYi)입니다. 같은 저자의 [linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill)도 함께 보세요.
