@@ -82,14 +82,14 @@ class KoreanText(unittest.TestCase):
         self.assertEqual(kt.display_width("ab"), 2)
 
     def test_invisible_keeps_blank_line_helpers(self):
-        self.assertEqual(kt.invisible_chars("첫 줄\nㅤ\n둘째 줄"), [])
-        self.assertEqual(len(kt.invisible_chars("글자​사이")), 1)
+        self.assertEqual(kt.invisible_chars("첫 줄\n\u3164\n둘째 줄"), [])
+        self.assertEqual(len(kt.invisible_chars("글자\u200B사이")), 1)
 
     def test_read_text_cp949_and_bom(self):
         with tempfile.TemporaryDirectory() as d:
             a, b = os.path.join(d, "a.csv"), os.path.join(d, "b.csv")
             open(a, "wb").write("제목,조회수\n".encode("cp949"))
-            open(b, "wb").write("﻿제목,조회수\n".encode("utf-8"))
+            open(b, "wb").write("\uFEFF제목,조회수\n".encode("utf-8"))
             self.assertTrue(kt.read_text(a).startswith("제목"))
             self.assertTrue(kt.read_text(b).startswith("제목"))
 
@@ -186,9 +186,9 @@ class Humanize(unittest.TestCase):
         self.assertIn("됩니다", clean)
 
     def test_invisible_removed_but_blank_helper_kept(self):
-        clean, _ = humanize.humanize("첫 줄​입니다\nㅤ\n둘째 줄", LEX)
-        self.assertNotIn("​", clean)
-        self.assertIn("\nㅤ\n", clean)
+        clean, _ = humanize.humanize("첫 줄\u200B입니다\n\u3164\n둘째 줄", LEX)
+        self.assertNotIn("\u200B", clean)
+        self.assertIn("\n\u3164\n", clean)
 
     def test_hashtag_wall_only_above_five(self):
         _, r5 = humanize.humanize("본문입니다.\n#a #b #c #d #e", LEX)

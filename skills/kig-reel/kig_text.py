@@ -49,7 +49,7 @@ UNIT_NUMBER_RE = re.compile(
 NAME_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9.])(?:[A-Z][A-Za-z0-9]*[A-Z0-9][A-Za-z0-9]*|[A-Z][a-z]{2,}|[0-9]+[A-Za-z]+[A-Za-z0-9]*)(?![A-Za-z])")
 GENERIC_ACRONYMS = {"AI", "SNS", "DM", "OK", "TV", "PC", "IT", "UI", "UX", "CTA"}
 QUOTED_RE = re.compile(r"[‘“「『\"'][^‘’“”「」『』\"'\n]{1,30}[’”」』\"']")
-EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿⭐⭕←-⇿️]")
+EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\u2190-\u21FF\uFE0F]")
 
 # 문장 뒤의 조사. 긴 것부터 뗀다. 남는 말이 두 글자 이상일 때만 뗀다.
 JOSA = sorted([
@@ -61,7 +61,7 @@ JOSA = sorted([
 ], key=len, reverse=True)
 
 # 사람이 빈 줄을 만들려고 일부러 넣는 문자. 그 줄에 다른 글자가 없으면 지우지 않는다.
-FUNCTIONAL_BLANKS = {"ㅤ", "⠀"}  # 한글 채움 문자(ㅤ), 점자 빈칸(⠀)
+FUNCTIONAL_BLANKS = {"\u3164", "\u2800"}  # 한글 채움 문자(\u3164), 점자 빈칸(\u2800)
 
 
 def setup_stdout() -> None:
@@ -87,7 +87,7 @@ def read_text(path: str) -> str:
         with open(path, "rb") as fh:
             data = fh.read()
     if isinstance(data, str):
-        return data.lstrip("﻿")
+        return data.lstrip("\uFEFF")
     for enc in ("utf-8-sig", "cp949"):
         try:
             return data.decode(enc)
@@ -239,7 +239,7 @@ def concrete_markers(text: str) -> list[str]:
 
 
 def invisible_chars(text: str) -> list[tuple[int, str]]:
-    """보이지 않는 문자의 (위치, 이름). 빈 줄을 만들려고 혼자 놓인 ㅤ/⠀는 뺀다."""
+    """보이지 않는 문자의 (위치, 이름). 빈 줄을 만들려고 혼자 놓인 \u3164/\u2800는 뺀다."""
     out = []
     lines = text.split("\n")
     pos = 0
@@ -250,7 +250,7 @@ def invisible_chars(text: str) -> list[tuple[int, str]]:
                 if blank_helper:
                     continue
                 out.append((pos + i, unicodedata.name(ch, hex(ord(ch)))))
-            elif unicodedata.category(ch) == "Cf" or ch in "   　":
+            elif unicodedata.category(ch) == "Cf" or ch in "\u00A0\u202F\u2007\u3000":
                 out.append((pos + i, unicodedata.name(ch, hex(ord(ch)))))
         pos += len(line) + 1
     return out

@@ -240,7 +240,7 @@ def structure_tells(text, lex, lang):
 def fingerprint(text, lang):
     invisible = len(kt.invisible_chars(text))
     em = text.count("—")
-    nbsp = sum(text.count(c) for c in "   ")
+    nbsp = sum(text.count(c) for c in "\u00A0\u202F\u2007")
     if lang == "ko":
         total = invisible * 4 + em * 2 + nbsp
         detail = f"보이지 않는 문자 {invisible}, em dash {em}, 고정 공백 {nbsp} (한국어 따옴표·말줄임표는 세지 않는다)"

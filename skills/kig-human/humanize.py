@@ -6,7 +6,7 @@ humanize.py - 초안에서 기계가 남긴 흔적을 걷어 낸다. 한국어�
 
   1. 보이지 않는 문자  사람 키보드가 만들지 않는 문자를 지운다. 폭 0 공백, 단어 결합자,
                       소프트 하이픈, BOM, 유니코드 태그 문자. 빈 줄을 만들려고 혼자 놓은
-                      'ㅤ'(한글 채움 문자)와 '⠀'(점자 빈칸)는 사람이 일부러 넣은 것이라 남긴다.
+                      '\u3164'(한글 채움 문자)와 '\u2800'(점자 빈칸)는 사람이 일부러 넣은 것이라 남긴다.
   2. 문장부호         em dash(—)는 쉼표로 바꾼다. 영어 글에서는 둥근 따옴표를 곧은
                       따옴표로 바꾸지만, 한국어 글에서는 ‘’ “” … ·를 그대로 둔다.
                       한국어 맞춤법에 맞는 문장부호이기 때문이다.
@@ -89,7 +89,7 @@ def pass_invisible(text, lex):
     if stray:
         hits.append({"name": "그 밖의 보이지 않는 서식 문자", "count": len(stray), "action": "delete"})
         text = "".join(c for c in text if unicodedata.category(c) != "Cf" or c == "\x00")
-    # 빈 줄용 문자(ㅤ, ⠀)는 혼자 놓였을 때만 남긴다.
+    # 빈 줄용 문자(\u3164, \u2800)는 혼자 놓였을 때만 남긴다.
     lines, removed = [], 0
     for line in text.split("\n"):
         if line.strip() and all(c in kt.FUNCTIONAL_BLANKS or c.isspace() for c in line):
@@ -102,7 +102,7 @@ def pass_invisible(text, lex):
                 line = line.replace(c, "")
         lines.append(line)
     if removed:
-        hits.append({"name": "글 사이에 섞인 빈칸 문자(ㅤ, ⠀)", "count": removed, "action": "delete"})
+        hits.append({"name": "글 사이에 섞인 빈칸 문자(\u3164, \u2800)", "count": removed, "action": "delete"})
     return "\n".join(lines), hits
 
 
