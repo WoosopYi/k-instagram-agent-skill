@@ -1,118 +1,88 @@
 ---
-name: ig-dm
+name: kig-dm
 description: >-
-  Write Instagram DMs that get replies - the keyword delivery, the first
-  message to someone who engaged, the collab pitch, and the two follow-ups. Use
-  when the user says "DM this person", "what do I send them", "outreach
-  message", "how do I follow up", "pitch this brand", or is reaching out to
-  someone specific.
+  DM 문구. 댓글 키워드에 보내는 자료 DM, 반응한 사람에게 보내는 첫 메시지, 협찬·협업 제안,
+  그리고 후속 연락 두 번. "DM 뭐라고 보내", "협업 제안 메시지", "후속 연락", "ManyChat 문구",
+  "DM this person", "pitch this brand" 같은 요청이나 특정 사람에게 연락하려 할 때 쓴다.
 ---
 
-# ig-dm
+# kig-dm
 
-Instagram DMs are the only place on the platform where money actually changes
-hands, and they are also where most accounts burn the goodwill their content
-earned. The difference is entirely about who moved first.
+인스타그램에서 실제로 돈이 오가는 곳은 DM뿐이고, 콘텐츠로 쌓은 호감을 가장 많이 태워 먹는 곳도 DM이다. 차이는 누가 먼저 움직였느냐에 달려 있다.
 
-## The three kinds of DM, and only three are worth writing
+## 쓸 가치가 있는 DM은 세 종류뿐
 
-**1. The reply to a hand raised.** They commented the keyword, answered the
-poll, replied to a story, or saved and asked. They moved first. This is 90% of
-the DMs worth sending and it converts because it is not outreach.
+**1. 손 든 사람에게 답하기.** 키워드를 댓글로 남겼거나, 설문에 답했거나, 스토리에 답장했거나, 저장하고 물어봤다. 그들이 먼저 움직였다. 쓸 만한 DM의 90%이고, 영업이 아니라서 통한다.
 
-**2. The warm approach.** Someone whose posts the user has genuinely been
-commenting on for weeks. There is a shared thread of conversation already.
+**2. 따뜻한 접근.** 몇 주 동안 진심으로 댓글을 달아 온 사람. 이미 이어진 대화가 있다.
 
-**3. The collab or brand pitch.** A specific proposal to a specific account,
-with a reason it is them.
+**3. 협업·협찬 제안.** 특정 계정에 보내는 구체적인 제안, 왜 그 계정인지 이유와 함께.
 
-Everything else is cold DMing strangers, which is what everybody else does, and
-it is why reply rates sit where they do. If the user is asking for a cold
-sequence, say plainly that it is the lowest-yield thing they could do with the
-same hour, and offer the alternative: comment on those ten accounts for two
-weeks first. Then write it if they still want it.
+나머지는 낯선 사람에게 보내는 차가운 DM이고, 다들 그걸 해서 답장률이 그 모양이다. 사용자가 차가운 DM을 원하면, 같은 시간에 할 수 있는 일 중 가장 수확이 적다고 분명히 말하고 대안을 준다. 그 계정 열 곳에 2주 동안 먼저 댓글을 다는 것. 그래도 원하면 쓴다.
 
-## Before writing, get the specifics
+영리 목적의 광고성 메시지를 받는 사람의 동의 없이 보내면 정보통신망법 문제가 될 수 있다. 상대가 먼저 요청한 자료를 보내는 것과, 아무도 청하지 않은 홍보를 뿌리는 것은 다르다. 법률 자문은 아니다.
 
-Ask in one batched question:
+## 쓰기 전에 구체적인 것을 받는다
 
-1. **Who** - handle, what they do, and what they posted or did that started
-   this.
-2. **The trigger** - the actual reason to message today. A keyword they
-   commented, a story they replied to, a post they published. Not "they fit the
-   ICP".
-3. **What the user wants** - a conversation, a sale, a collab, a referral. Be
-   honest internally, even if the message does not lead with it.
+한 번에 묻는다.
 
-If there is no trigger, there is no message. Say so.
+1. **누구**: 계정, 하는 일, 이 연락을 시작하게 한 게시물이나 행동.
+2. **계기**: 오늘 보낼 실제 이유. 남긴 키워드, 답장한 스토리, 올린 게시물. "타깃 고객이라서"는 계기가 아니다.
+3. **사용자가 원하는 것**: 대화, 판매, 협업, 소개. 메시지가 그것으로 시작하지 않더라도 속으로는 솔직하게.
 
-## The keyword delivery
+계기가 없으면 메시지도 없다. 그렇게 말한다.
 
-The most common DM in this pack and the easiest to ruin. They commented one
-word. They are expecting the thing. So:
+## 키워드 자료 DM
+
+이 묶음에서 가장 흔하고 가장 망치기 쉬운 DM이다. 낱말 하나를 남긴 사람은 자료를 기다리고 있다. 그러니:
 
 ```
-{their name}, here it is: {the thing, or the link}.
+{이름}님, 말씀하신 {자료} 보내 드려요: {링크}
 
-{one line on how to use it}
+{쓰는 법 한 줄}
 
-{one question they can answer in four words}
+{네 마디로 답할 수 있는 질문 하나}
 ```
 
-Send the thing **first**, in message one, with no gate. A keyword post that
-delivers a "before I send it, can I ask what you do?" is a bait and switch and
-it is remembered. The question at the end is what starts the conversation, and
-it is optional for them.
+자료를 **첫 메시지에, 조건 없이** 보낸다. 키워드를 남긴 사람에게 "보내 드리기 전에 무슨 일 하시는지 여쭤봐도 될까요?"라고 하면 미끼 상술이고 기억된다. 끝의 질문이 대화를 여는 것이고, 답할지는 그들 마음이다.
 
-Automated keyword replies are a supported feature for professional accounts,
-through Instagram's own tools or an approved partner. Using that is fine.
-Sending unsolicited bulk DMs is not, and it is the fastest route to a
-restricted account.
+ManyChat 같은 도구로 자동화할 때:
+- 키워드는 캡션·영상·자동 응답 설정에서 **글자 하나까지 같아야** 한다(`/kig-caption --keyword`로 맞춰 본다).
+- 첫 메시지는 두 줄로 짧게, 링크 버튼 하나.
+- 우리 사이트 링크에는 UTM을 붙인다: `utm_source=instagram&utm_medium=social&utm_campaign=<게시물 이름>`. 어느 게시물이 방문을 만들었는지 나중에 본다.
+- 팔로우를 조건으로 걸지 말지는 사용자가 정한다. 조건을 걸면 팔로워는 늘지만 받는 사람 일부가 빠져나간다. 원본 저자는 조건 없이 보내라고 권한다.
 
-## The first message to someone warm
+자동 키워드 응답은 프로페셔널 계정에 인스타그램 자체 기능이나 승인된 파트너로 제공되는 정식 기능이라 써도 된다. 상호작용하지 않은 사람에게 DM을 몰아 보내는 것은 아니고, 계정이 제한되는 가장 빠른 길이다.
 
-- **Two to four sentences.** A screen of text is a delete.
-- **Reference the specific thing.** The comment, the post, the reply. In their
-  words.
-- **Give before asking.** A number, a template, a name, an answer.
-- **One ask, small.** "Worth a quick call?" beats "let me walk you through the
-  platform".
-- **No link and no calendar in message one.** It reads as a funnel because it
-  is one.
-- **No voice note to a stranger.** It is a great tool and it is for people who
-  already know the user's voice.
+## 따뜻한 사람에게 보내는 첫 메시지
 
-## The collab pitch
+- **두세 문장.** 한 화면 가득한 글은 지워진다.
+- **그 구체적인 것을 짚는다.** 댓글, 게시물, 답장. 그 사람 말로.
+- **청하기 전에 준다.** 숫자, 양식, 이름, 답.
+- **청하는 건 하나, 작게.** "잠깐 통화 괜찮으세요?"가 "저희 서비스를 소개해 드리고 싶습니다"보다 낫다.
+- **첫 메시지에 링크와 일정표를 넣지 않는다.** 깔때기처럼 읽히는 건 깔때기이기 때문이다.
+- **모르는 사람에게 음성 메시지를 보내지 않는다.** 좋은 도구지만 내 목소리를 이미 아는 사람용이다.
 
-Four lines, in this order: what you have watched them do, the specific idea,
-what they get, what you need from them. A collab post lands on both grids and
-reaches both audiences, which is the strongest single growth mechanic on
-Instagram that does not involve paying anybody. Pitch it as that and be
-concrete about who does what.
+## 협업·협찬 제안
 
-## Follow-ups
+네 줄, 이 순서로. 상대가 하는 일 중 내가 본 것, 구체적인 아이디어, 상대가 얻는 것, 내가 상대에게 필요한 것. 공동 게시물(Collab)은 두 그리드에 다 올라가 두 시청자에게 닿는다. 돈 안 들이는 성장 수단 중 가장 강하다. 그렇게 제안하고, 누가 무엇을 하는지 구체적으로 쓴다. 처음 보는 브랜드·계정에는 존댓말로, 자기소개 한 줄을 앞에 둔다. 협찬이 성사되면 게시물에 '광고' 또는 '협찬' 표기가 필요하다고 미리 말해 둔다.
 
-Two. That is the number.
+## 후속 연락
 
-- **+4 days** - add something new. Never "just bumping this". If there is
-  nothing new, there is no follow-up.
-- **+10 days** - the close-the-loop message. Say you will stop, and mean it.
-  This one gets a surprising share of the total replies, because it removes the
-  pressure.
+두 번. 그게 전부다.
 
-Then stop. A third converts nobody and costs the relationship.
+- **4일 뒤**: 새로운 것을 하나 보탠다. "확인 부탁드려요"만 보내지 않는다. 보탤 게 없으면 후속 연락도 없다.
+- **10일 뒤**: 마무리 메시지. 더 연락하지 않겠다고 말하고 정말 그만둔다. 부담을 덜어 줘서 전체 답장 중 의외로 많은 몫이 여기서 나온다.
 
-## Never
+그리고 멈춘다. 세 번째는 아무도 바꾸지 못하고 관계만 깎는다.
 
-- Never automate outreach DMs, and never use a tool that sends on a schedule to
-  people who did not interact. It violates Instagram's Terms of Use and
-  restricts the account.
-- Never fabricate having watched something, a mutual, or a shared anything.
-- Never open with "Hey! Quick question" and then not ask a question.
-- Never send the pitch in the same message as the compliment.
+## 하지 않는 것
 
-## Output
+- 영업 DM을 자동화하지 않고, 상호작용하지 않은 사람에게 일정에 따라 보내는 도구를 쓰지 않는다. 인스타그램 이용약관 위반이고 계정이 제한된다.
+- 본 적 없는 것을 봤다고, 없는 지인이나 공통점을 있다고 지어내지 않는다.
+- "혹시 하나만 여쭤봐도 될까요?"로 열고 질문하지 않는 메시지를 보내지 않는다.
+- 칭찬과 제안을 같은 메시지에 보내지 않는다.
 
-The message, the character count, and the two follow-ups with the day each
-goes out, all run through `/ig-human`. The user sends every one of them by
-hand, or through their own approved automation for keyword replies only.
+## 결과
+
+메시지, 글자 수, 후속 연락 두 개와 각각 보낼 날. 모두 `/kig-human`을 거친다. 사용자가 하나하나 직접 보내거나, 키워드 응답만은 자기가 승인한 자동화로 보낸다.

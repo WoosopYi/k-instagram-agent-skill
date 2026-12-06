@@ -1,95 +1,73 @@
 ---
-name: ig-reply
+name: kig-reply
 description: >-
-  Handle the comments under the user's own reels and posts - draft replies to
-  the ones worth answering, sorted by which ones are. Use when the user pastes
-  their comments, says "reply to these", "handle my comments", "someone said X
-  on my reel", or is dealing with a critic, a hater or a lead in the comments.
+  내 게시물·릴스 아래 댓글을 분류하고, 답할 가치가 있는 것부터 답글을 쓴다. "댓글 답글 써줘",
+  "댓글 정리", "악플 어떻게 해", "댓글에 문의가 왔어", "reply to these", "handle my comments"
+  같은 요청에 쓴다.
 ---
 
-# ig-reply
+# kig-reply
 
-The comment thread under your own post is where reach is decided. Every reply
-is another interaction on the post, replies arriving in the first hour do most
-of the work, and on Instagram a reply can also be a Reel, which is the single
-most underused move on the platform.
+내 게시물 아래 댓글 줄이 도달을 정한다. 답글 하나하나가 게시물의 상호작용이고, 첫 한 시간 안의 답글이 일을 가장 많이 한다. 인스타그램에서는 답글을 릴스로도 달 수 있는데, 가장 덜 쓰이는 수다.
 
-But the value is not equal across comments, so this skill sorts before it
-writes.
+하지만 댓글마다 가치가 같지 않다. 그래서 이 스킬은 쓰기 전에 나눈다.
 
-## Input
+## 입력
 
-The user pastes the comments, ideally with handles. Screenshots are fine. Do
-not scrape the thread with a browser tool.
+사용자가 댓글을, 되도록 계정 이름과 함께 붙여 넣는다. 캡처도 된다. 브라우저 도구로 댓글을 긁지 않는다.
 
-## Triage first
+## 먼저 나눈다
 
-Sort every comment into one of six buckets and say the counts out loud:
+댓글을 여섯 칸으로 나누고 개수를 말한다.
 
-| bucket | what it is | what it gets |
-| --- | --- | --- |
-| **KEYWORD** | the word you asked them to comment | the promised thing, sent by hand or by your approved tool |
-| **LEAD** | someone describing the problem you solve | a real answer in public, then a door |
-| **SUBSTANCE** | adds data, disagrees, extends | the longest reply on the thread |
-| **QUESTION** | a question a lot of people have | this one becomes a Reel, not just a reply |
-| **SUPPORT** | "🔥", "great post", a tag | a like, and 3 to 8 words at most |
-| **NOISE** | pitch, spam, bad faith, bait | nothing, or one line and out |
+| 칸 | 무엇 | 무엇을 받나 |
+|---|---|---|
+| **키워드** | 댓글로 남겨 달라고 한 그 낱말 | 약속한 것. 직접 또는 승인된 자동 응답으로 |
+| **손님** | 내가 푸는 문제를 말하는 사람 | 공개적으로 제대로 답하고, 문 하나 |
+| **알맹이** | 숫자를 보태거나, 반대하거나, 이어 가는 댓글 | 가장 긴 답글 |
+| **질문** | 많은 사람이 같이 궁금해할 질문 | 답글이 아니라 릴스가 된다 |
+| **응원** | "🔥", "좋아요", 친구 태그 | 좋아요, 그리고 많아야 두세 마디 |
+| **소음** | 홍보, 스팸, 시비, 낚시 | 아무것도, 또는 한 줄 하고 끝 |
 
-Write in that order and stop when the value stops.
+이 순서로 쓰고, 가치가 떨어지면 멈춘다.
 
-## The move most people miss
+## 대부분 놓치는 수
 
-If a question in the comments is one that thirty other people also have,
-**reply to it with a Reel**. Instagram will attach the comment to the new video
-as a sticker, the person who asked gets notified, and a question with real
-demand behind it becomes a post with the hook already written for you. Flag
-every QUESTION that qualifies and hand it to `/ig-reel` as formula #16.
+댓글 질문이 서른 명쯤 같이 궁금해할 질문이면 **릴스로 답한다.** 인스타그램이 그 댓글을 새 영상에 스티커로 붙이고, 물어본 사람에게 알림이 간다. 수요가 확인된 질문이 훅이 이미 쓰인 게시물이 된다. 그런 질문은 모두 표시하고 `/kig-reel`에 공식 #16(받은 질문 그대로)으로 넘긴다.
 
-## How to reply
+## 답글 쓰는 법
 
-- **Answer the actual question.** If someone asks how, tell them how, in the
-  reply. Do not send them to the DMs to hear an answer they could have had.
-- **Use their name once**, at the start, without an exclamation mark.
-- **Match their length.** A four-word comment does not get a four-line reply.
-- **To a critic:** concede the true part first, in their words, then hold the
-  line. Never delete, never get defensive, never reply twice on the same
-  thread.
-- **To a hater:** nothing. A reply is reach, and reach is what they came for.
-  Hide the comment if it is abusive. Instagram's comment controls exist and
-  using them is not losing.
-- **To a lead:** answer fully in public. The door is one sentence at the end
-  and it is an offer of help, not a pitch. The public answer is what makes the
-  next person DM you.
+- **실제 질문에 답한다.** 어떻게 하냐고 물으면 답글에서 어떻게 하는지 말한다. 댓글에서 들을 수 있는 답을 들으러 DM으로 오라고 하지 않는다.
+- **이름은 처음에 한 번**, 느낌표 없이.
+- **길이를 맞춘다.** 네 마디 댓글에 네 줄 답글을 달지 않는다.
+- **말투는 내 voice.md를 따르되**, 상대가 존댓말이면 존댓말로.
+- **비판에는:** 맞는 부분을 그 사람 말로 먼저 인정하고 내 선을 지킨다. 지우지 않고, 방어하지 않고, 같은 줄에 두 번 답하지 않는다.
+- **악플에는:** 아무것도. 답글은 도달이고, 그들이 원하는 게 도달이다. 욕설이면 숨기거나 제한한다. 인스타그램의 댓글 관리 기능을 쓰는 건 지는 게 아니다. 명예훼손이나 협박이면 캡처를 남긴다.
+- **손님에게는:** 공개적으로 끝까지 답한다. 문은 끝에 한 문장, 파는 게 아니라 돕겠다는 제안으로. 공개 답글을 본 다음 사람이 DM을 보낸다.
 
-## Keyword comments
+## 키워드 댓글
 
-If the post used a keyword ask, those comments are the whole point of the post.
-Every one of them is a person who raised their hand. Reply to each, then send
-what was promised. If the user has automation set up through Instagram's own
-tools or an approved partner, say so and let it run; if not, the replies are
-manual and that is fine at this volume. Never bulk-DM people who did not
-comment.
+게시물이 키워드를 남겨 달라고 했다면 그 댓글들이 게시물의 전부다. 하나하나가 손을 든 사람이다. 하나씩 답하고 약속한 것을 보낸다. 인스타그램 자체 기능이나 승인된 파트너(ManyChat 등)로 자동 응답을 설정했으면 그렇다고 말하고 돌게 둔다. 아니면 손으로 답하고, 이 정도 양이면 괜찮다. 댓글을 달지 않은 사람에게 DM을 몰아 보내지 않는다.
 
-## Output
+## 결과
 
-One block, grouped by bucket, each reply copy-ready and already humanized:
+칸별로 묶은 한 블록, 답글마다 바로 붙여 넣을 수 있게, 이미 `/kig-human`을 거친 상태로:
 
 ```
-REPLIES  ·  84 comments  ·  41 KEYWORD, 2 LEAD, 3 SUBSTANCE, 2 QUESTION, 34 SUPPORT, 2 NOISE
+답글 · 댓글 84개 · 키워드 41, 손님 2, 알맹이 3, 질문 2, 응원 34, 소음 2
 
-KEYWORD  (41)  send the clause. One line each, same warmth, not copy-paste.
+키워드  (41)  조항 보내기. 한 줄씩, 같은 온도로, 복사해 붙인 티 안 나게.
 
-LEAD
-@handle - "we had this exact thing happen in June"
-> The bit that fixed it for us was moving the payment trigger off approval
-> entirely. Happy to send the wording if it is useful.
+손님
+@handle - "저희도 6월에 딱 이 일이 있었어요"
+> 저희는 잔금 기준을 승인에서 아예 떼어 낸 게 결정적이었어요.
+> 필요하시면 그 문장 보내 드릴게요.
 
-QUESTION -> REEL
-@handle - "what do you do if they refuse to sign it?"
-  34 likes on this comment. That is a Reel, not a reply. Formula #16.
+질문 -> 릴스
+@handle - "상대가 그 조항에 서명 안 하면요?"
+  이 댓글에 좋아요 34개. 답글이 아니라 릴스입니다. 공식 #16.
 
-NOISE  (2)  skipped. Replying gives them reach.
+소음  (2)  건너뜀. 답하면 그들에게 도달을 줍니다.
 ```
 
-Then the gate: nothing is posted until the user says yes. They paste the
-replies.
+마지막 관문: 사용자가 "좋아"라고 하기 전에는 아무것도 올리지 않는다. 답글은 사용자가 붙여 넣는다.

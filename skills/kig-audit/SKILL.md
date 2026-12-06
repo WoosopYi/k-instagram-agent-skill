@@ -1,104 +1,88 @@
 ---
-name: ig-audit
+name: kig-audit
 description: >-
-  Post-mortem on what the user has already posted - which reels actually
-  worked, why, and what to stop making. Use when the user pastes their
-  Instagram insights or past posts and asks "what's working", "why did this
-  flop", "read my analytics", "audit my content", or wants to know what to do
-  more of.
+  이미 올린 게시물의 사후 점검. 인사이트 숫자를 표로 받아 평소 대비 배수, 공유율, 저장률,
+  팔로우 전환율, 3초 유지율을 계산하고(insights.py), 무엇이 통했고 무엇을 그만할지 말한다.
+  "인사이트 분석", "뭐가 잘됐어", "왜 망했지", "성과 정리", "계정 점검", "read my insights",
+  "audit my content" 같은 요청에 쓴다.
 ---
 
-# ig-audit
+# kig-audit
 
-The only honest source of what works for an account is that account. Every
-rule in every Instagram guide, including the ones in this pack, is a prior.
-The user's own last 30 posts are the evidence.
+계정에 무엇이 통하는지 정직하게 말해 주는 곳은 그 계정뿐이다. 이 묶음의 규칙을 포함해 모든 인스타그램 가이드는 사전 짐작이다. 사용자의 최근 게시물 30개가 증거다.
 
-## Input
+원본은 계산 방법만 말했다. 이 판에는 계산을 대신 하는 도구가 있다.
 
-Ask for whichever the user has:
-
-- Insights per post: views, reach, interactions, watch time, saves, shares,
-  follows, and the non-follower share of reach. Screenshots are fine.
-- Or the retention graph for their best and worst recent reels. This one
-  screenshot is worth more than the rest combined.
-- Or just the posts and their view counts, which is enough for a first pass.
-
-Also read `~/.claude/instagram/log.md` if it exists, since it records which
-hook formula each post used.
-
-## What to actually measure
-
-Raw views is the least useful number on the page, because it is mostly a
-function of how many people already follow the account. Compute these instead
-and show the working:
-
-| metric | how | what it tells you |
-| --- | --- | --- |
-| **Outlier multiple** | views / the account's own median views | whether this was a real hit or a normal day |
-| **Non-follower reach** | % of reach from people who do not follow | whether it travelled at all |
-| **Hold at 3s** | viewers still there at 3s / viewers who started | whether the hook worked. This is the hook's grade. |
-| **Average watch time** | straight from insights | whether the middle worked |
-| **Sends per reach** | shares / reach | the strongest single signal you can earn. A send is a person putting their name on it. |
-| **Follows per reach** | follows / reach | whether the profile converted the attention |
-
-Rank by outlier multiple and sends per reach, not views. A reel with 4,000
-views and 90 sends beat the one with 60,000 views and 11.
-
-## Then find the pattern
-
-With the top five and bottom five side by side, look for what separates them,
-and be willing to conclude something the user will not like:
-
-- **Hold at 3 seconds.** If the top and bottom differ here, it is the hook and
-  nothing else, and everything downstream is a distraction.
-- **Hook formula.** Which ids from `ig-reel/hooks.json` are in the top five?
-- **Format.** Reel, carousel, single image.
-- **Length.** Group into under 15s, 15 to 30s, 30 to 60s, over 60s.
-- **Theme.**
-- **Whether the user replied to comments in the first hour.**
-- **Day and time.** Check this **last** and only if the others show nothing.
-  It is almost never the cause and it is where people want it to be.
-
-State the finding as a claim with the evidence attached, and say how confident
-it is. With 30 posts you can see a pattern. With 6 you cannot, and saying so is
-better than inventing one.
-
-## The distinction that saves people months
-
-**A reel that gets views and no follows is not a failed reel, it is a profile
-problem.** A reel that gets no views is a hook problem. Separate the two before
-recommending anything. If non-follower reach is high and follows per reach is
-low, stop rewriting hooks and go to `/ig-profile`.
-
-## Output
-
-```
-AUDIT  ·  31 posts  ·  Jun 12 - Sep 5  ·  median views 4,100
-
-TOP 5 BY OUTLIER MULTIPLE
-  18.2x  #3  Nobody Tells You   74,600 views  62% non-follower  hold@3s 71%  128 sends
-   6.4x  #1  Cost Confession    26,300 views  48% non-follower  hold@3s 64%   71 sends
-  ...
-
-BOTTOM 5
-   0.3x  #11 Numbered            1,200 views  9% non-follower   hold@3s 31%    2 sends
-  ...
-
-WHAT THE DATA SAYS
-1. Hold at 3 seconds is the whole story. Top five average 66%, bottom five 33%.
-   Everything else you are worried about is downstream of the first two seconds.
-2. The posts where you were the one who looked bad: mean 8.1x vs 0.9x for
-   everything else. n=5. Strongest signal here and it is not close.
-3. Tool listicles get views and nothing else. High reach, no sends, no follows.
-   Three of your bottom five.
-4. Day of week shows nothing. Your Tuesday and Friday means are inside the
-   noise. Stop optimising it.
-
-STOP: listicles.
-DO MORE: the ones with a cost you paid and a number attached.
+```bash
+python3 insights.py --template > ~/.k-instagram/insights.csv   # 빈 표
+python3 insights.py ~/.k-instagram/insights.csv
+python3 insights.py ~/.k-instagram/insights.csv --out ~/.k-instagram/audit.md
 ```
 
-Then hand the conclusions to `/ig-plan` so next week is built on the user's own
-evidence rather than on defaults, and to `/ig-viral` so the swipe file gets
-filtered to the formulas that work for this account specifically.
+## 입력
+
+사용자가 가진 것 중 무엇이든 받는다.
+
+- **게시물별 인사이트**: 조회수, 도달, 좋아요, 댓글, 저장, 공유, 팔로우, 평균 시청 시간, 건너뛰기 비율(또는 3초 유지율), 팔로워가 아닌 사람의 비율. 화면 캡처도 된다. 캡처를 받으면 숫자를 표로 옮기고 옮긴 표를 보여 준 뒤 계산한다.
+- **잘된 릴스와 안 된 릴스의 시청 유지 그래프.** 이 캡처 하나가 나머지를 다 합친 것보다 값지다.
+- **게시물과 조회수만.** 첫 점검으로는 충분하다.
+
+표는 엑셀이나 구글 시트로 채워 CSV로 저장하면 된다. 한국어 열 이름(제목, 형식, 공식, 길이(초), 조회수, 도달, 좋아요, 댓글, 저장, 공유, 팔로우, 평균 시청 시간, 건너뛰기 비율, 비팔로워 비율)을 그대로 쓴다. 엑셀이 저장한 BOM 붙은 UTF-8이나 한국어 Windows의 CP949 파일도 읽는다. '1.2만', '0:12' 같은 표기도 숫자로 읽는다.
+
+`~/.k-instagram/log.md`가 있으면 읽는다. 게시물마다 어떤 훅 공식을 썼는지 적혀 있다. 표의 '공식' 열에 옮긴다.
+
+## 실제로 재는 것
+
+조회수 자체는 쓸모가 가장 적다. 대부분 이미 팔로우하는 사람 수에 달려 있기 때문이다. 대신 이것들을 계산하고 계산 과정을 보여 준다.
+
+| 지표 | 계산 | 말해 주는 것 |
+|---|---|---|
+| **평소 대비 배수** | 조회수 ÷ 내 게시물 조회수 중앙값 | 진짜 터졌는지, 평소 하루였는지 |
+| **비팔로워 비율** | 도달 중 팔로워가 아닌 사람 | 밖으로 퍼졌는지 |
+| **3초 유지율** | 100 - 건너뛰기 비율 | 훅이 통했는지. 훅의 성적표다 |
+| **평균 시청 시간** | 인사이트 그대로 | 중간이 통했는지 |
+| **공유율** | 공유 ÷ 도달 | 얻을 수 있는 가장 강한 신호. 공유는 자기 이름을 걸고 보내는 일이다 |
+| **팔로우 전환율** | 팔로우 ÷ 도달 | 프로필이 관심을 팔로우로 바꿨는지 |
+
+조회수가 아니라 평소 대비 배수와 공유율로 순위를 매긴다. 조회 4,000에 공유 90인 릴스가 조회 60,000에 공유 11인 릴스를 이겼다.
+
+## 패턴 찾기
+
+상위 다섯과 하위 다섯을 나란히 놓고 무엇이 둘을 가르는지 본다. 사용자가 듣기 싫어할 결론이라도 낸다.
+
+- **3초 유지율.** 상위와 하위가 여기서 갈리면 훅 문제이고 나머지는 다 그다음이다. 도구가 차이가 10%p 넘는지 알려 준다.
+- **훅 공식.** 상위 다섯에 어떤 공식이 있는가.
+- **형식.** 릴스, 캐러셀, 사진.
+- **길이.** 15초 미만, 15~30초, 30~60초, 60초 이상.
+- **주제.**
+- **첫 한 시간 안에 댓글에 답했는지.**
+- **요일과 시간.** 마지막에, 다른 것이 아무것도 안 보일 때만 본다. 원인인 경우가 거의 없는데 사람들은 원인이 거기 있기를 바란다.
+
+발견은 근거를 붙인 주장으로 말하고 확신 정도를 말한다. 30개면 패턴이 보인다. 6개면 안 보이고, 지어내는 것보다 그렇다고 말하는 게 낫다. 도구가 그룹마다 '표본 부족'을 붙인다.
+
+## 몇 달을 아껴 주는 구분
+
+**조회는 되는데 팔로우가 없는 릴스는 실패한 릴스가 아니라 프로필 문제다.** 조회가 안 되는 릴스는 훅 문제다. 무엇을 권하기 전에 둘을 나눈다. 비팔로워 비율은 높은데 팔로우 전환율이 낮으면 훅을 그만 고치고 `/kig-profile`로 간다. 도구가 게시물마다 [훅] 또는 [프로필]로 표시한다.
+
+## 결과
+
+```
+사후 점검 · 게시물 31개 · 기준 조회수 중앙값 4,100
+
+평소 대비 상위
+  18.2배  아직도 1kg씩?     릴스  공유율 1.3%  저장률 2.0%  팔로우 0.12%  3초 71%
+   6.4배  콜드브루 20분     릴스  공유율 1.3%  저장률 2.6%  팔로우 0.38%  3초 64%
+
+평소 대비 하위
+   0.3배  주말 브이로그      릴스  공유율 0.1%  저장률 0.5%  팔로우 0.00%  3초 31%
+
+데이터가 말하는 것
+  - 3초 유지율: 상위 66% / 하위 33%. 훅이 갈랐다. 첫 2초부터 고친다.
+  - [프로필] 아직도 1kg씩?: 밖으로는 퍼졌는데 팔로우로 이어지지 않았다.
+  - 요일과 시간은 노이즈 안이다. 그만 맞춘다.
+
+그만할 것: 브이로그.
+더 할 것: 내가 손해 본 숫자가 들어간 릴스.
+```
+
+결론을 `/kig-plan`에 넘겨 다음 주를 사용자 증거 위에 짜고, `/kig-viral`에 넘겨 참고 파일을 이 계정에 통하는 공식으로 거른다.

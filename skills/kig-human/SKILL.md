@@ -1,111 +1,81 @@
 ---
-name: ig-human
+name: kig-human
 description: >-
-  Strip the machine fingerprint out of any draft - em dashes, AI slop words,
-  invisible watermark characters - and score it against a five-check detection
-  panel before it goes out. Use whenever text needs to sound human, when the
-  user says humanize, "does this sound like AI", "remove the em dashes",
-  "de-slop this", "this sounds like ChatGPT", or before any caption, script,
-  comment, reply or DM is shown to the user.
+  AI가 쓴 티를 걷어 낸다. 한국어 글의 번역투, 이중 피동, 상투어, 서론·맺음말, 과장어,
+  종결어미 단조로움, 보이지 않는 문자를 잡고, 다섯 가지로 '사람다움'을 채점한다. 영어 글은
+  원본 규칙을 그대로 쓴다. "AI 티 빼줘", "사람이 쓴 것처럼", "윤문", "어색한 문장",
+  "humanize", "this sounds like ChatGPT" 같은 요청과, 캡션·대본·댓글·DM을 보여 주기 전에 쓴다.
 ---
 
-# ig-human
+# kig-human
 
-Two tools live in this folder and they both actually run. Use them. Do not
-eyeball this.
+이 폴더의 도구 둘은 실제로 돌아간다. 눈대중으로 하지 않는다.
 
 ```bash
-python3 humanize.py draft.txt --report        # clean it, show what changed
-python3 detect.py draft.txt                    # score it, five checks
-python3 detect.py before.txt after.txt         # prove the delta
+python3 humanize.py draft.txt -o clean.txt --report   # 고치고, 무엇을 고쳤는지
+python3 detect.py draft.txt                            # 다섯 가지로 채점
+python3 detect.py draft.txt clean.txt                  # 전후 비교
 ```
 
-Both read `slop.json`: 154 stock words and phrases with plain-English
-replacements, 18 invisible character classes, 11 typographic substitutions and
-16 structural tells. The last block of each list is Instagram-specific, the
-vocabulary that only shows up in captions and voiceovers. It is meant to be
-edited. If the user has a word they always use that the lexicon strips, take it
-out of the file.
+둘 다 `slop.json`을 읽는다. 영어 상투어 154개(원본)와 한국어 사전(이중 피동 32개, 표시할 표현 34개, 구조 8개)이 들어 있다. 사용자가 늘 쓰는 말이 사전에 걸리면 그 줄을 지운다. 이 사전은 고쳐 쓰라고 있는 것이다.
 
-## Why this matters more on Instagram than it looks
+## 인스타그램에서 더 중요한 이유
 
-Captions are short and scripts get said out loud. A written-sounding line in a
-600-character caption is a larger share of the text than the same line in an
-essay, and a voiceover that nobody could say naturally is obvious in the first
-take. The tell here is not a detector flagging the post. The tell is a person
-scrolling past something that reads like a brand, or a creator stumbling over
-their own script.
+캡션은 짧고 대본은 소리 내어 읽힌다. 600자 캡션 속 글투 문장 하나는 긴 글에서보다 훨씬 크게 들린다. 소리 내어 읽기 어려운 대본은 첫 테이크에서 드러난다. 문제는 판별기가 아니다. 광고처럼 읽혀서 넘겨지는 것, 크리에이터가 자기 대본에 걸려 넘어지는 것이 문제다.
 
-## What gets fixed automatically
+## 자동으로 고치는 것
 
-**1. Invisible characters.** Zero-width spaces and joiners, word joiners, soft
-hyphens, byte-order marks, Unicode tag characters, invisible separators,
-non-breaking and narrow spaces. A keyboard does not produce these. They survive
-copy-paste, they are invisible in every editor, and they are the most
-mechanical thing in generated text. `humanize.py` deletes every one, including
-any remaining Unicode format character it does not have a name for.
+**1. 보이지 않는 문자.** 폭 0 공백, 결합자, 단어 결합자, 소프트 하이픈, BOM, 유니코드 태그 문자, 고정 공백. 키보드로는 생기지 않고, 복사해 붙여도 남고, 어떤 편집기에서도 안 보인다. 단, 빈 줄을 만들려고 그 줄에 혼자 넣은 'ㅤ'(한글 채움 문자)와 '⠀'(점자 빈칸)는 사람이 일부러 넣은 것이라 남긴다.
 
-**2. Typography.** Em dash to comma, en dash to hyphen, curly quotes to
-straight, ellipsis to three dots, bullet character to hyphen. The em dash pass
-is the one that matters: it collapses the dash to a comma and then cleans up
-the double punctuation and orphaned periods that leaves behind.
+**2. 문장부호.** em dash(—)는 쉼표로 바꾼다. 한국어 글에서는 둥근 따옴표(‘’ “”), 말줄임표(…), 가운뎃점(·)을 **바꾸지 않는다.** 한국어 맞춤법에 맞는 부호다. 원본은 둥근 따옴표를 곧은 따옴표로 바꿨는데, 한국어 글에 그대로 쓰면 '댓글에 ‘키워드’를 남겨 주세요' 같은 표기가 망가진다.
 
-**3. The slop lexicon.** delve, leverage, robust, seamless, crucial, testament
-to, "in today's fast-paced world", plus the Instagram block: "stop scrolling",
-"in today's video", "follow for more", "tag someone who needs this", "the
-algorithm loves", "run don't walk". Each swapped for a plain word or deleted,
-with capitalisation preserved and URLs left untouched.
+**3. 뜻이 바뀌지 않는 한국어 고침.**
+- 이중 피동: '되어진다' → '된다', '보여지는' → '보이는', '쓰여진' → '쓰인', '잊혀진' → '잊힌'
+- '~하도록 하겠습니다' → '~하겠습니다'
 
-## What does NOT get fixed automatically
+영어 글은 원본대로 상투어를 쉬운 말로 바꾼다(delve, leverage, seamless, "in today's fast-paced world"…).
 
-Structural tells get **flagged, not rewritten**, because changing the shape of
-a sentence needs judgement:
+## 표시만 하는 것 (직접 고친다)
 
-- "It's not just X, it's Y" and "not only X but also Y"
-- Rule-of-three triads
-- Rhetorical one-word question lines: "The result?"
-- The video preamble: "in this video I'm going to show you"
-- Emoji bullet lists
-- Three or more shouted words in a row
-- Hashtag walls
-- Reflex bait: "follow for more", "tag someone who", "double tap if"
+문장 모양을 바꿔야 하는 것은 정규식으로 고치면 망가진다. 판단이 필요하므로 표시만 한다.
 
-That list is your job. Rewrite each flagged line by hand, keeping the meaning,
-then re-run `detect.py`. This is the part that moves the score from REVIEW to
-PASS, and it is the part a script cannot do.
+- **구조:** '단순히 X가 아니라 Y', 'X가 아닙니다. Y입니다.', 'X뿐만 아니라 Y도', 질문으로 시작하는 도입('~해 보신 적 있으신가요?'), 한 낱말 질문 줄('결과는?'), 'A, B, 그리고 C' 늘어놓기, 서론('오늘은 ~를 알아보겠습니다'), 정리 문단('결론적으로', '이처럼'), 느낌표 여러 개
+- **상투어:** 다양한, 효과적인, 혁신적인, 강력한, 완벽한, 중요한 역할을 합니다, 솔루션, 시너지
+- **번역투:** ~에 있어서, ~를 통해, ~를 가지고 있다, ~에 의해, ~로부터, 가장 ~한 것 중 하나, ~할 필요가 있다, ~에도 불구하고
+- **과장어:** 역대급, 레전드, 꿀팁, 대박, 강추, 저장 필수, 놓치지 마세요. 사람도 쓰는 말이라 하나는 괜찮다. 쌓이면 광고처럼 읽힌다.
+- **참여 유도:** 좋아요와 팔로우 부탁, 맞팔, 선팔, 소통해요, 친구 태그
+- **'~수 있습니다'가 세 번 이상.** 할 수 있으면 단정한다.
+- **종결어미가 거의 다 같다.** 열 문장이 모두 '~습니다'로 끝나면 기계처럼 읽힌다. 몇 문장은 짧게 끊거나 다른 어미로 맺는다.
+- **문장 길이가 고르다.** 한 문장은 반으로 자르고 다른 문장은 길게 둔다.
 
-## The five checks
+표시된 줄을 뜻은 지키면서 직접 고치고 `detect.py`를 다시 돌린다. 점수를 '검토'에서 '통과'로 올리는 것은 이 단계다. 스크립트가 못 하는 부분이다.
 
-`detect.py` scores five signals 0-100, higher is more human:
+## 다섯 가지 점검
 
-| check | what it measures | machine looks like |
-| --- | --- | --- |
-| BURSTINESS | sentence-length variation | every sentence the same length |
-| SPECIFICITY | numbers, names, concrete markers per 100 words | abstract nouns, no figures |
-| SLOP DENSITY | lexicon hits per 100 words | stock vocabulary |
-| FINGERPRINT | invisible chars, em dashes, curly quotes per 1k chars | typographically perfect |
-| VOICE | contractions, person, structural tells | no contractions, staged reveals |
+`detect.py`는 다섯 신호를 0~100점으로 채점한다. 높을수록 사람답다.
 
-The verdict weights the mean at 60% and the **weakest single check** at 40%,
-because one signal is enough. PASS needs an overall of 70+ with no check
-below 55.
+| 점검 | 보는 것 | 기계는 이렇다 |
+|---|---|---|
+| 들쭉날쭉함 | 문장 길이의 변동 | 문장이 모두 비슷한 길이 |
+| 구체성 | 100어절당 숫자, 이름, 단위가 붙은 수량 | 추상명사, 숫자 없음 |
+| 상투어 | 100어절당 사전에 걸린 표현 | 빈 꾸밈말, 번역투 |
+| 부호 흔적 | 보이지 않는 문자, em dash, 고정 공백 | 기계적으로 완벽한 부호 |
+| 말투 | 구조 흔적, 종결어미 단조로움, 1·2인칭 | 서론과 정리, 같은 어미의 행렬 |
 
-## Say this honestly
+판정은 평균 60%, **가장 약한 점검 하나** 40%로 낸다. 신호 하나면 충분하기 때문이다. '통과'는 70점 이상이면서 55점 아래인 점검이 하나도 없을 때다.
 
-These are five local heuristics modelled on the signals public detectors key
-on. They run entirely on the user's machine and nothing is uploaded. They are
-**not** GPTZero, Originality, Copyleaks, Winston or Turnitin, they do not call
-those APIs, and they cannot promise those verdicts. Fixing what they measure
-does tend to move those numbers, because they are measuring the same underlying
-things. That is the claim. Do not make a bigger one on the user's behalf, and
-do not tell a user their text is undetectable.
+## 정직하게 말할 것
 
-## Order of operations
+이것은 공개 판별기들이 보는 신호를 본뜬 다섯 가지 어림 규칙이다. 사용자 컴퓨터에서만 돌고 아무것도 보내지 않는다. GPTZero, Copyleaks, KatchGPT 같은 서비스가 **아니고**, 그들을 부르지 않고, 그들의 판정을 약속하지 못한다. 한국어 규칙은 실제 판별 데이터로 검증하지 않았다. 사용자에게 '판별 안 됨'이라고 말하지 않는다.
+
+## 순서
 
 1. `humanize.py draft.txt -o clean.txt --report`
-2. Read the structural flags. Rewrite those lines yourself.
-3. `detect.py draft.txt clean.txt` to show the before and after.
-4. If the verdict is not PASS, fix the weakest check named in the output and go
-   again. Two rounds is normal. Five means the draft was written by formula,
-   and the fix is a different draft, not more passes.
-5. Show the user the cleaned text and the score. Never the score alone.
+2. 표시된 것을 읽고 직접 고친다.
+3. `detect.py draft.txt clean.txt`로 전후를 보여 준다.
+4. '통과'가 아니면 가장 약한 점검부터 고쳐 다시 돈다. 두 번은 보통이다. 다섯 번이면 초안이 공식으로 쓰인 것이고, 답은 더 돌리는 게 아니라 다른 초안이다.
+5. 고친 글과 점수를 함께 보여 준다. 점수만 보여 주지 않는다.
+
+## 더 깊게 다듬고 싶다면
+
+긴 글(블로그, 보도자료, 사이트 문구)의 번역투를 문장 단위로 고치려면 한국어 윤문 전용 도구(예: im-not-ai)를 함께 쓴다. 이 스킬은 인스타그램 길이의 글에 맞춰 가볍게 만들었다.

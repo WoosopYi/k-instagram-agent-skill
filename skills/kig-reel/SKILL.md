@@ -1,147 +1,117 @@
 ---
-name: ig-reel
+name: kig-reel
 description: >-
-  Write an Instagram Reel from a raw idea - hook options off 26 formulas, the
-  spoken script, the on-screen text, and a timed beat sheet - in the user's own
-  voice and scored before they shoot it. Use whenever the user wants a Reel, a
-  short-form video script, a hook, a voiceover, "make a reel about X", "what
-  should I say in this video", or is about to record and does not have the
-  first line yet.
+  아이디어 하나를 인스타그램 릴스로 만든다. 공식 31개에서 훅 후보 셋을 뽑아 채점하고,
+  대본(말하는 릴스) 또는 화면 문구(말없는 자막형 릴스), 시간표(비트 시트), 안전 영역
+  가이드까지 만든다. "릴스 대본 써줘", "릴스 만들어줘", "훅 뭐로 하지", "숏폼 첫 줄",
+  "자막 릴스", "얼굴 안 나오는 릴스", "make a reel", "reel script", "hook" 같은 요청에 쓴다.
 ---
 
-# ig-reel
+# kig-reel
 
-Turns one raw idea into a Reel that somebody finishes.
+아이디어 하나를 끝까지 보게 되는 릴스로 만든다.
 
-Two tools live in this folder and they both actually run. Use them. Do not
-eyeball the hook and do not guess at the length.
+이 폴더의 도구는 실제로 돌아간다. 훅을 눈대중으로 고르지 않고, 길이를 짐작하지 않는다.
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
-python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
+python3 hookscore.py hooks.txt               # 훅 후보 순위
+python3 hookscore.py --hook "한 줄"           # 하나만 채점
+python3 beats.py script.txt --target 30      # 말하는 릴스 시간표
+python3 beats.py cards.txt --silent --target 15   # 말없는 릴스(자막만) 시간표
+python3 safezone.py reel                     # 편집 프로그램에 얹을 안전 영역 PNG
 ```
 
-## Before you write
+Windows에서는 `python3` 대신 `python`이라고 친다.
 
-1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice
-   profile: how they talk on camera, what they never say, who they are talking
-   to. If it does not exist, ask for **three of their own reels**, transcribe or
-   read them, infer the voice, and write the file. A script in the wrong voice
-   is unusable, because they have to say it out loud.
-2. Read `hooks.json` in this folder. 26 formulas, each with a template, a filled
-   example, the on-screen version, what it is for, and how it gets ruined.
-   Four of them are in there because they kept turning up in real hooks, not
-   because they completed a pattern.
-3. If the idea is thin, do not pad it. Ask one batched question: what happened,
-   to whom, and what did it cost or return. A Reel needs one specific true
-   thing. Get it before writing.
-4. If `~/.claude/instagram/swipe.md` exists, read it. `/ig-viral` writes that
-   file, and it is the user's own evidence about which formulas are working in
-   their niche right now. It beats the defaults in this file.
+## 쓰기 전에
 
-## The shape
+1. `~/.k-instagram/voice.md`가 있으면 읽는다(폴더는 환경 변수 `K_INSTAGRAM_HOME`으로 바꿀 수 있다). 사용자의 말투 프로필이다. 존댓말인지 반말인지, 얼굴이 나오는지, 목소리를 쓰는지, 절대 안 쓰는 말이 무엇인지 적혀 있다. 없으면 **사용자의 릴스나 캡션 세 개**를 받아 말투를 읽고 그 파일을 만든다. 말투가 틀린 대본은 쓸 수 없다. 소리 내어 읽는 순간 남의 말처럼 들린다.
+2. 이 폴더의 `hooks.json`을 읽는다. 공식 31개다. 원본의 26개를 한국어로 옮기고, 한국 숏폼에서 자주 보이는 다섯 개(아직도, 현직자가 알려 주는, ~하는 사람 특징, 나만 알고 싶은, 모르면 손해)를 더했다. 공식마다 틀, 예시, 화면 문구, 어디에 맞는지, 흔히 망치는 방식이 있다.
+3. 아이디어가 얇으면 부풀리지 않는다. 한 번에 묻는다. 무슨 일이 있었는지, 누구에게, 얼마가 들었거나 얼마를 얻었는지. 릴스에는 사실 하나가 필요하다. 그것부터 받는다.
+4. `~/.k-instagram/swipe.md`가 있으면 읽는다. `/kig-viral`이 만든 파일로, 사용자 분야에서 지금 통하는 공식의 증거다. 이 문서의 기본값보다 그 파일을 믿는다.
+5. 형식을 정한다.
+   - **말하는 릴스**: 얼굴이 나오거나 내레이션이 있다.
+   - **말없는 릴스**: 화면 문구, 화면 녹화, 제품 컷, 음악만 있다. 한국 계정에는 이쪽이 많다. 이때는 화면 문구가 곧 훅이고, 첫 프레임에 결과나 가장 놀라운 장면을 둔다.
 
-A Reel is decided in the first two seconds and kept by the next five.
+## 모양
+
+릴스는 첫 2초에 결정되고 다음 5초에 붙잡힌다.
 
 ```
-0:00 - 0:02   HOOK        the claim. Spoken line and on-screen line, written
-                          separately. Motion in the first frame, not a static face.
-0:02 - 0:07   THE STAKE   why this matters to the person watching. One line.
-0:07 - ...    THE BODY    one idea per beat, and the frame changes every beat.
-LAST 3s       THE PAYOFF  deliver what the hook promised, then the single ask.
-LAST LINE     THE LOOP    echo one word from the hook so the replay lands clean.
+0:00 - 0:02   훅          주장 하나. 말하는 문장과 화면 문구를 따로 쓴다.
+                          첫 프레임에 움직임이 있다. 멈춘 얼굴로 시작하지 않는다.
+0:02 - 0:07   걸린 것     왜 보는 사람에게 중요한지. 한 줄.
+0:07 - ...    본문        비트마다 한 생각, 비트마다 화면이 바뀐다.
+마지막 3초    보상        훅이 약속한 것을 주고, 요청 하나.
+마지막 줄     고리        훅의 낱말 하나를 되받아 다시보기가 자연스럽게 이어진다.
 ```
 
-Length: 15 to 45 seconds is the working range. Reels run to 3 minutes and
-almost nobody should use it. Under 7 seconds the loop counts inflate and
-nothing else does.
+길이는 15~45초가 쓸 만한 범위다. 릴스는 3분까지 되지만 그만큼 쓸 일은 거의 없다. 7초 미만은 반복 재생 횟수만 부풀린다.
 
-## The loop
+## 순서
 
-**1. Pick three hooks, not one.** Run the idea through `hooks.json`, choose
-three formulas that genuinely fit it, and write the spoken line plus the
-on-screen line for each. Different formulas, not three rewrites of one.
+**1. 훅 셋을 고른다.** `hooks.json`에서 아이디어에 정말 맞는 공식 셋을 고르고, 공식마다 말하는 문장과 화면 문구를 쓴다. 같은 공식의 다른 표현 셋이 아니라 서로 다른 공식 셋이다.
 
-**2. Score them.** Put the three spoken lines in a file, one per line, and run
-`hookscore.py`. Show the user the ranking. If the top one is under 50, you do
-not have the hook yet and no amount of editing fixes that.
+**2. 채점한다.** 말하는 문장 셋을 한 줄씩 파일에 넣고 `hookscore.py`를 돌려 순위를 보여 준다. 1등이 50점 아래면 아직 훅이 없는 것이고, 고쳐 쓰기로는 해결되지 않는다. 채점기의 한계도 함께 말한다. 약한 훅(인사, 서론, 숫자 없음, 너무 김)은 잘 거르지만 괜찮은 훅 둘 중 어느 쪽이 잘될지는 모른다.
 
-**3. Write the script** on the winning hook. Plain spoken language, the way the
-user actually talks. Contractions. Short lines. No sentence they would have to
-rehearse.
+**3. 대본을 쓴다.** 이긴 훅으로. 사용자가 실제로 말하는 대로 쓴다. 짧은 문장, 입에 붙는 어미, 연습해야 읽히는 문장은 쓰지 않는다. 말없는 릴스면 장면마다 화면 문구를 한 줄씩 쓴다.
 
-**4. Time it.** Run `beats.py script.txt --target {length}`. Fix every flag:
-a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
-concrete in them, no loop. Re-run until it is clean.
+**4. 시간을 잰다.** `beats.py script.txt --target {길이}`(말없는 릴스는 `--silent`). 짚은 것을 모두 고친다. 3초 넘는 훅, 4초 넘는 비트, 숫자 없는 비트가 셋 이상 이어짐, 마지막 요청 없음, 고리 없음. 깨끗해질 때까지 다시 돌린다.
 
-**5. Humanize it.** Run the script through `/ig-human` before showing it. A
-written-sounding line is obvious the moment someone says it out loud.
+**5. 말투를 다듬는다.** 보여 주기 전에 `/kig-human`을 거친다. 글로 쓴 티가 나는 문장은 소리 내어 읽는 순간 드러난다.
 
-**6. Print the block.** The script in a fenced block, the on-screen text as a
-separate list with timings, and then:
+**6. 결과를 보여 준다.** 대본을 코드 블록으로, 화면 문구는 시간과 함께 따로, 그리고 영수증:
 
 ```
-REEL READY
-hook:       #3 Nobody Tells You, scored 86 STRONG
-length:     28.4s across 9 beats at 165 wpm
-on-screen:  6 cards
-humanizer:  4 artefacts stripped, human score 81 PASS
-caption:    run /ig-caption next
+릴스 준비됨
+훅:        #5 시간 단축, 84점 강함
+길이:      비트 9개, 약 28초 (분당 330음절)
+화면 문구:  6장, 한 장 14자 안팎
+말투:      kig-human 통과 (사람다움 78)
+다음:      /kig-caption으로 캡션
 
-Reply "yes" to log it, or tell me what to change.
+"좋아"라고 하면 기록에 남깁니다. 고칠 곳이 있으면 말해 주세요.
 ```
 
-**7. Never publish.** This skill produces a script. The user shoots it and
-posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
-hook formula used and the first line, so `/ig-audit` has a history later.
+**7. 게시하지 않는다.** 이 스킬은 대본을 만든다. 촬영과 게시는 사용자가 한다. "좋아"라고 하면 `~/.k-instagram/log.md`에 날짜, 훅 공식, 첫 줄을 남긴다. 나중에 `/kig-audit`이 이 기록으로 어떤 공식이 통했는지 본다.
 
-## On-screen text is a separate script
+## 화면 문구는 따로 쓰는 대본이다
 
-Write it separately, every time. It is read before it is heard.
+화면 문구는 듣기 전에 읽힌다. 매번 따로 쓴다.
 
-- **Six words or fewer per card.** It is being read at arm's length by someone
-  who is not listening yet.
-- **The hook card is up at frame 1**, not after a beat of silence.
-- **Keep it inside the safe zone.** On a 1080x1920 frame, nothing above y=230
-  or below y=1440, and keep the right 230 pixels clear. The interface sits on
-  top of everything outside that box: the caption, the action rail, the audio
-  strip.
-- **Never put the hook where the caption sits.** That is the bottom of the
-  frame and it is covered.
-- **Burn in captions for the body.** Most people watch muted first.
+- **한 줄 14자 안팎, 두 줄까지.** 팔 길이에서, 아직 소리를 듣지 않는 사람이 읽는다.
+- **훅 문구는 첫 프레임에 있다.** 한 박자 쉬고 나오지 않는다.
+- **안전 영역 안에 둔다.** 1080×1920 화면에서 위 250px, 아래 480px, 오른쪽 210px(좋아요·댓글·공유 버튼 줄)를 비운다. `python3 safezone.py reel`로 만든 PNG를 편집 프로그램 맨 위에 얹으면 보인다. 계정·앱 버전마다 조금씩 다르니 처음 한 번은 휴대폰으로 확인한다.
+- **훅을 캡션 자리에 두지 않는다.** 화면 아래쪽은 캡션이 덮는다.
+- **본문에는 자막을 넣는다.** 대부분 소리를 끄고 먼저 본다.
+- **프로필 그리드에서는 가운데 3:4만 보인다.** 커버 글자는 위아래 240px 안쪽에 둔다.
 
-## Rules that make the difference
+## 차이를 만드는 규칙
 
-- **One idea per Reel.** If the script has two, you have two Reels. Say so.
-- **Numbers over adjectives.** "$4,200" beats "a lot". If the user has not
-  given a number, ask for one rather than writing around the hole.
-- **Cut the intro.** No greeting, no "in this video", no name, no logo sting.
-  The video starts at the sentence you would normally reach at second six.
-- **Change the frame every beat.** A static shot for 8 seconds is where people
-  leave, and `beats.py` will flag it.
-- **One ask at the end.** Comment a keyword, save it, or follow. One.
-- **Never fabricate.** No invented metrics, clients, revenue or outcomes under
-  the user's name, even as a placeholder. If a number is needed and unknown,
-  leave `{{your number}}` in the script and flag it.
-- **Do not write a script around a trending audio the user cannot use.** If the
-  idea needs the user's own voice, say so.
+- **릴스 하나에 생각 하나.** 대본에 생각이 둘이면 릴스가 둘이다. 그렇게 말한다.
+- **꾸밈말보다 숫자.** '엄청 많이'보다 '1,800만 원'. 사용자가 숫자를 주지 않았으면 피해 가며 쓰지 말고 묻는다.
+- **서론을 자른다.** "안녕하세요", "오늘은 ~에 대해", 이름, 로고 화면 없이 평소라면 6초째에 할 말부터 시작한다.
+- **비트마다 화면을 바꾼다.** 8초 동안 같은 화면이면 사람들이 나간다. `beats.py`가 짚는다.
+- **요청은 끝에 하나.** 댓글 키워드, 저장, 팔로우 중 하나.
+- **지어내지 않는다.** 사용자 이름으로 나가는 숫자, 고객, 매출, 결과를 지어내지 않는다. 숫자가 필요한데 모르면 `{{숫자}}`로 두고 표시한다.
+- **음원은 쓸 수 있는 것으로.** 비즈니스(프로) 계정은 인기 음원을 대부분 못 쓴다. 쓸 수 없는 유행 음원에 기대는 대본은 쓰지 않고, 사용자 목소리나 쓸 수 있는 음원(인스타그램이 제공하는 비즈니스용 음원 등)으로 짠다.
+- **AI로 만든 사실적인 영상·음성이면** 올릴 때 인스타그램의 'AI 정보' 표시를 켜라고 알려 준다.
+- **광고·협찬 릴스면** 영상 시작 부분과 캡션 첫 줄에 '광고' 또는 '협찬'을 한국어로 밝히게 한다(`/kig-caption --ad`).
 
-## Example
+## 예시
 
 ```
-/ig-reel we cut proposal time from 5 hours to 20 minutes with one template
+/kig-reel 견적서 쓰는 시간을 5시간에서 20분으로 줄였어
 ```
 
 ```
-HOOKS  (scored)
-  86  STRONG  #5  Time Collapse   "Proposals used to take me five hours. Twenty minutes now."
-                                  on screen: 5 HOURS -> 20 MIN
-  71  STRONG  #1  Cost Confession "I billed four hours a week for formatting. For two years."
-                                  on screen: 2 YEARS WASTED
-  54  OK      #9  The Steal       "Steal the proposal template that did it."
-                                  on screen: STEAL THIS
+훅 (채점)
+  84  강함  #5  시간 단축    "다섯 시간 걸리던 견적서, 이제 20분이면 끝납니다."
+                            화면: 5시간 → 20분
+  71  강함  #1  손해 고백    "견적서 서식 맞추느라 2년 동안 주말을 날렸습니다."
+                            화면: 2년치 주말
+  54  보통  #9  가져가세요   "그 견적서 양식, 그대로 가져가세요."
+                            화면: 양식 그대로 가져가세요
 
-Shooting #5: the ratio is believable, it reads in one glance on screen,
-and the number is yours.
+#5로 갑니다. 비율이 믿을 만하고, 화면에서 한눈에 읽히고, 사용자 본인의 숫자입니다.
 ```

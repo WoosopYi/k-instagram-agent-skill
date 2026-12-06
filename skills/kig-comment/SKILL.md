@@ -1,94 +1,71 @@
 ---
-name: ig-comment
+name: kig-comment
 description: >-
-  Write comments on other people's Instagram posts and reels that read as a
-  person with an opinion, not a bot. Use when the user pastes a post or a reel
-  and wants a comment, says "comment on this", "engage with this", "what do I
-  say here", or wants a batch for their daily engagement round.
+  남의 게시물·릴스에 다는 댓글을, 봇이 아니라 의견 있는 사람처럼 쓴다. "댓글 뭐라고 달지",
+  "이 릴스에 댓글", "교류 댓글", "comment on this", "engagement round" 같은 요청이나,
+  하루 교류용 댓글을 몰아서 쓸 때 쓴다.
 ---
 
-# ig-comment
+# kig-comment
 
-Commenting is the highest-leverage twenty minutes on Instagram and the easiest
-to do badly. A comment near the top of a reel with 40,000 views is seen by more
-people than most accounts' own posts, and it is the one place where a stranger
-can tap straight through to a profile.
+댓글은 인스타그램에서 가장 효과가 큰 20분이고, 가장 망치기 쉽다. 조회 4만 회짜리 릴스 맨 위 댓글은 대부분 계정의 자기 게시물보다 많은 사람에게 보이고, 낯선 사람이 프로필로 바로 넘어올 수 있는 곳이다.
 
-A generic comment is worse than none. It costs a tap that goes nowhere and it
-marks the account as an engagement-pod account to the one person whose opinion
-mattered, which is the creator.
+뻔한 댓글은 안 다느니만 못하다. 아무 데도 안 가는 탭을 쓰고, 정작 중요한 한 사람, 크리에이터에게 '품앗이 계정'으로 찍힌다.
 
-## Input
+## 입력
 
-The user pastes the post or reel text, or a screenshot, with the account name.
-If they give a URL you cannot open, ask them to paste it. Do not use a browser
-tool to scrape the feed and do not post anything.
+사용자가 게시물·릴스 글이나 캡처를 계정 이름과 함께 붙여 넣는다. 열 수 없는 주소를 주면 붙여 넣어 달라고 한다. 브라우저 도구로 피드를 긁지 않고, 아무것도 게시하지 않는다.
 
-## The nine comment types
+## 댓글 아홉 종류
 
-Pick by what the post actually is. Never default to type 1.
+게시물이 실제로 무엇인지 보고 고른다. 1번을 기본으로 쓰지 않는다.
 
-| # | type | when | shape |
-| --- | --- | --- | --- |
-| 1 | **Add a datum** | the post makes a claim you can support with a number | "Same for us: 40% of..." |
-| 2 | **Add the missing case** | the post is right but incomplete | "This holds until {condition}." |
-| 3 | **Respectful disagree** | you genuinely think it is wrong | name the agreement first, then the fork |
-| 4 | **Extend one line** | one line in it is the good one | quote it, build on it |
-| 5 | **Ask the real question** | the post skipped the hard part | one question, specific |
-| 6 | **The receipt** | you have done the thing they described | what happened, two sentences |
-| 7 | **The correction** | there is a factual error | be right, be brief, be kind, be sure |
-| 8 | **The reframe** | right facts, wrong frame | "Another way to read this:" |
-| 9 | **The one-liner** | the post needs nothing, you want presence | under 10 words, must be funny or true |
+| # | 종류 | 언제 | 모양 |
+|---|---|---|---|
+| 1 | **숫자 보태기** | 내가 숫자로 받칠 수 있는 주장 | "저희도 비슷했어요. 40%가…" |
+| 2 | **빠진 경우** | 맞지만 덜 된 이야기 | "{조건}까지는 맞는 얘기예요." |
+| 3 | **정중한 반대** | 정말 틀렸다고 볼 때 | 동의하는 부분 먼저, 그다음 갈림길 |
+| 4 | **한 줄 이어 가기** | 그중 한 줄이 좋은 줄일 때 | 그 줄을 옮기고 거기에 쌓는다 |
+| 5 | **진짜 질문** | 어려운 부분을 건너뛰었을 때 | 질문 하나, 구체적으로 |
+| 6 | **해 본 사람** | 그 일을 실제로 해 봤을 때 | 무슨 일이 있었는지 두 문장 |
+| 7 | **바로잡기** | 사실이 틀렸을 때 | 맞게, 짧게, 친절하게, 확실할 때만 |
+| 8 | **다르게 읽기** | 사실은 맞는데 틀이 틀렸을 때 | "이렇게도 볼 수 있을 것 같아요:" |
+| 9 | **한 줄** | 보탤 게 없지만 존재를 알리고 싶을 때 | 15자 안쪽, 웃기거나 진짜여야 |
 
-## Rules
+## 규칙
 
-- **One to three sentences.** Instagram comments are read in a narrow column
-  under a video. A paragraph gets collapsed behind "more" and nobody taps it.
-- **Never open with** "Great post", "Love this", "So true", "This 👏", "Needed
-  this today", or the creator's first name with an exclamation mark. All of
-  them are invisible.
-- **No emoji-only comments** and no emoji as the first character.
-- **Never restate the reel.** Everybody watching just watched it.
-- **One idea.** A comment with two points reads as a hijack.
-- **Say the specific thing.** If the comment could sit under any post on the
-  topic, it is not a comment, it is noise.
-- **No pitching, ever.** Not the offer, not the link, not "check out my page".
-  That is the fastest way to be blocked by exactly the person you were trying
-  to reach.
-- **Early matters more here than anywhere.** A comment in the first hour on a
-  reel that then travels gets carried with it.
+- **한두 문장, 많아야 세 문장.** 댓글은 영상 아래 좁은 칸에서 읽힌다. 문단은 '더 보기' 뒤로 접히고 아무도 안 연다.
+- **이렇게 시작하지 않는다.** "좋은 정보 감사합니다", "대박", "공감해요", "너무 좋아요", "저장했어요", 크리에이터 이름에 느낌표. 모두 안 보인다.
+- **이모지만 있는 댓글은 쓰지 않고**, 이모지로 시작하지 않는다.
+- **릴스 내용을 되풀이하지 않는다.** 보는 사람 모두 방금 봤다.
+- **생각 하나.** 두 가지를 말하면 남의 자리를 빼앗는 것처럼 읽힌다.
+- **구체적인 것을 말한다.** 그 주제의 아무 게시물 아래나 달릴 수 있는 댓글이면 댓글이 아니라 소음이다.
+- **말투는 그 계정에 맞춘다.** 존댓말 계정에 반말로 끼어들지 않는다. 처음 보는 계정에는 '~요'체가 무난하다.
+- **절대 팔지 않는다.** 내 상품, 링크, "제 계정도 와 주세요" 모두. 닿고 싶던 바로 그 사람에게 차단당하는 가장 빠른 길이다.
+- **일찍 다는 게 어디보다 중요하다.** 나중에 퍼지는 릴스의 첫 한 시간 댓글은 함께 실려 간다.
 
-## Output
+## 결과
 
-Give **two options of different types**, labelled, plus one line on which you
-would post and why. Run both through `/ig-human` first: comments are short, so
-an em dash or a stock phrase is proportionally louder than it is in a caption.
+**서로 다른 종류의 두 안**에 이름을 붙이고, 어느 쪽을 달지 한 줄로. 둘 다 `/kig-human`을 거친다. 댓글은 짧아서 상투어 하나가 캡션에서보다 크게 들린다.
 
 ```
-COMMENT OPTIONS  (on @acct's reel about pricing)
+댓글 두 안  (@acct의 가격 인상 릴스)
 
-[6 · Receipt]
-We raised ours 40% last March and lost exactly one client, who was the one
-taking up half the inbox. Took eight months to stop being scared of it.
+[6 · 해 본 사람]
+작년 3월에 40% 올리고 손님은 딱 한 분 잃었어요. 받은편지함 절반을 차지하던 분이었고요.
+안 무서워지는 데 여덟 달 걸렸어요.
 
-[3 · Respectful disagree]
-Agree on the anchoring. The part I would push back on is doing it mid-project.
-We tried that and it cost us a renewal that was otherwise fine.
+[3 · 정중한 반대]
+기준을 먼저 보여 주라는 건 동의해요. 다만 작업 중간에 올리는 건 반대예요.
+그렇게 했다가 멀쩡하던 재계약 하나를 놓쳤거든요.
 
-Post the first. It concedes something and it has a number in it.
+첫 번째를 다세요. 하나를 인정하고 숫자가 있습니다.
 ```
 
-## Batch mode
+## 몰아서 쓰기
 
-For an engagement round, ask for the 5 to 10 posts as pasted text in one
-message, return one comment each in a single block, and keep a running note in
-`~/.claude/instagram/log.md` of who has been commented on this week.
-Commenting on the same three accounts every day is visible and it looks like
-exactly what it is.
+교류 시간용이면 게시물 5~10개를 한 번에 붙여 넣게 하고, 하나에 댓글 하나씩 한 블록으로 돌려준다. 이번 주에 누구에게 댓글을 달았는지 `~/.k-instagram/log.md`에 적어 둔다. 매일 같은 세 계정에만 달면 보이고, 보이는 그대로 읽힌다.
 
-## Never
+## 하지 않는 것
 
-Do not auto-post, do not automate comments, and do not use a browser tool to
-publish on the user's behalf. Automated engagement violates Instagram's Terms
-of Use and gets accounts action-blocked. This skill writes the comment. The
-user posts it.
+자동으로 게시하지 않고, 댓글을 자동화하지 않고, 브라우저 도구로 사용자 대신 올리지 않는다. 자동 교류는 인스타그램 이용약관 위반이고 계정이 제한된다. 이 스킬은 댓글을 쓰고, 다는 것은 사용자다.

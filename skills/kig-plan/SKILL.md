@@ -1,100 +1,79 @@
 ---
-name: ig-plan
+name: kig-plan
 description: >-
-  Build the week on Instagram - what to post, which format, when, and who to
-  engage with. Use when the user says "plan my week", "what should I post",
-  "content calendar", "I have nothing to post about", or wants a posting
-  schedule and an engagement list.
+  일주일 계획. 무엇을, 어떤 형식으로, 언제 올리고, 어떤 계정 10곳과 교류할지. "이번 주 뭐
+  올리지", "콘텐츠 계획", "업로드 일정", "주간 기획", "plan my week", "content calendar"
+  같은 요청에 쓴다.
 ---
 
-# ig-plan
+# kig-plan
 
-The control room. Everything else in this pack executes; this decides what gets
-executed. Run it once a week, on the same day.
+관제실이다. 이 묶음의 다른 것은 실행하고, 이것은 무엇을 실행할지 정한다. 일주일에 한 번, 같은 요일에 돌린다.
 
-## Input
+## 입력
 
-If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.
-The swipe file is the user's own evidence from `/ig-viral` about which formulas
-are landing in their niche right now, and it outranks anything in this file.
-The log stops the plan repeating a theme from the last fortnight.
+`~/.k-instagram/voice.md`, `swipe.md`, `log.md`, `audit.md`가 있으면 읽는다. 참고 파일(swipe)은 사용자 분야에서 지금 통하는 공식의 증거이고, 사후 점검(audit)은 이 계정에서 통한 것의 증거다. 둘 다 이 문서의 기본값보다 앞선다. 기록(log)은 최근 2주에 다룬 주제를 되풀이하지 않게 한다.
 
-If they do not exist, ask for four things and write them down:
+없으면 네 가지를 묻고 적어 둔다.
 
-1. What the user sells, and to whom.
-2. The three or four themes they want to be known for.
-3. What actually happened this week: a client call, a number, a mistake, a
-   thing they built, an argument they had. This is where posts come from.
-4. Ten accounts worth being visible to.
+1. 무엇을 누구에게 파는지(또는 알리는지).
+2. 알려지고 싶은 주제 서너 개.
+3. 이번 주에 실제로 있었던 일. 손님 통화, 숫자 하나, 실수, 만든 것, 다툰 일. 게시물은 거기서 나온다.
+4. 눈에 띄고 싶은 계정 10곳.
 
-## What to post
+## 무엇을 올릴까
 
-Four to five posts a week, and at least three of them Reels. Reels are the only
-format on Instagram that reliably reaches people who do not follow the account.
-Carousels go deep with the people who already do. Stories are daily and are
-planned separately.
+일주일에 4~5개, 그중 적어도 셋은 릴스. 릴스는 팔로우하지 않는 사람에게 꾸준히 닿는 유일한 형식이다. 캐러셀은 이미 팔로우하는 사람과 깊어진다. 스토리는 매일이고 따로 짠다.
 
-Mix across the week, never two of the same type back to back:
+같은 종류를 연달아 두지 않고 섞는다.
 
-| type | share | job |
-| --- | --- | --- |
-| **Proof** | 1 per week | something that happened, with a number. Reel. |
-| **Teach** | 1 to 2 per week | one thing the viewer can do today. Reel or carousel. |
-| **Opinion** | 1 per week | a position that could lose you followers. Reel. |
-| **Story** | 1 per fortnight | a scene with a cost. Reel. |
-| **Offer** | 1 per fortnight | what you sell, said plainly, no apology. Carousel or stories. |
+| 종류 | 비중 | 하는 일 |
+|---|---|---|
+| **증거** | 주 1 | 실제로 있었던 일, 숫자와 함께. 릴스. |
+| **알려 주기** | 주 1~2 | 보는 사람이 오늘 할 수 있는 것 하나. 릴스나 캐러셀. |
+| **의견** | 주 1 | 팔로워를 잃을 수도 있는 입장. 릴스. |
+| **이야기** | 2주 1 | 대가가 있었던 장면. 릴스. |
+| **제안** | 2주 1 | 파는 것을 사과 없이 분명하게. 캐러셀이나 스토리. |
 
-For each slot give: the theme, the specific angle from what actually happened
-this week, the format, and the hook formula number from `ig-reel/hooks.json`.
-Not a topic, an angle. "AI" is not a plan. "The proposal we lost because the
-draft had an em dash in it" is a Reel.
+칸마다 주제, 이번 주에 실제로 있었던 일에서 나온 각도, 형식, `kig-reel/hooks.json`의 공식 번호를 준다. 주제가 아니라 각도다. 'AI'는 계획이 아니다. '견적서에 em dash가 들어가서 놓친 계약'은 릴스다.
 
-## When to post
+## 언제 올릴까
 
-Post when the user's audience is awake and not at work. For most consumer
-audiences that is early evening local time; for a business audience, early
-morning.
+보는 사람이 깨어 있고 일하지 않을 때. 개인 대상이면 대개 저녁(퇴근길, 저녁 9~11시), 업무 대상이면 출근길과 점심. 명절과 연휴 앞뒤는 평소와 다르게 흘러가니 지난해 기록이 있으면 본다.
 
-But say this plainly: **the hour matters far less than the first two seconds.**
-Instagram will keep showing a Reel for days if it performs, and will bury a
-well-timed one that does not. If the user is optimising posting times before
-their hooks work, they are polishing the wrong thing, and you should say so.
+하지만 분명히 말한다. **시간은 첫 2초보다 훨씬 덜 중요하다.** 인스타그램은 잘되는 릴스를 며칠이고 보여 주고, 시간을 잘 맞춘 안 되는 릴스는 묻는다. 훅이 아직 안 통하는데 올리는 시간을 맞추고 있으면 엉뚱한 것을 닦고 있는 것이고, 그렇게 말해 준다.
 
-Anchor times to the audience's timezone, not the user's, if those differ.
+시간은 사용자가 아니라 보는 사람의 시간대에 맞춘다.
 
-## The engagement round, which is not optional
+## 교류, 빼면 안 되는 것
 
-20 minutes a day, before posting, not after. Build a list of 10:
+올리기 전에 하루 20분. 계정 10곳 목록을 만든다.
 
-- **5 reach** - accounts with an audience the user wants, where a good comment
-  gets seen. Comment early, before the thread is 200 deep.
-- **3 peers** - same size, same field. This is the group that reciprocates.
-- **2 buyers** - people who could actually buy. Comment for weeks before any
-  DM, and never pitch in a comment.
+- **도달 5곳**: 사용자가 원하는 시청자를 가진 계정. 좋은 댓글이 보이는 곳. 댓글이 200개 쌓이기 전에 일찍 단다.
+- **동료 3곳**: 같은 규모, 같은 분야. 서로 오가는 무리다.
+- **손님 2곳**: 실제로 살 수 있는 사람. DM 전에 몇 주 동안 댓글을 달고, 댓글에서 팔지 않는다.
 
-Hand the list to `/ig-comment`.
+목록을 `/kig-comment`에 넘긴다.
 
-## Output
+## 결과
 
 ```
-WEEK OF SEP 15
+12월 셋째 주
 
-MON  engage only  (20 min, list below)
-TUE  7:30pm  REEL      PROOF    #5  Time Collapse   - 5hr proposal to 20 min
-WED  stories only + engage
-THU  7:00pm  CAROUSEL  TEACH    Job B caption       - the 4-slide clause breakdown
-FRI  7:30pm  REEL      OPINION  #2  Negative Command - stop doing discovery calls
-SAT  -
-SUN  6:00pm  REEL      STORY    #21 Mid-Sentence    - the refund email
+월  교류만  (20분, 아래 목록)
+화  오후 8:30  릴스    증거      #5  시간 단축     견적서 5시간 → 20분
+수  스토리만 + 교류
+목  오후 8:00  캐러셀  알려 주기  B형 캡션        계약서 조항 4장 정리
+금  오후 8:30  릴스    의견      #2  하지 마세요   첫 상담 전화 하지 마세요
+토  -
+일  오후 7:00  릴스    이야기    #21 중간부터      그 환불 메일
 
-STORIES  every day, 3 to 5 frames, question box on Thursday.
+스토리  매일 3~5장, 목요일에 질문 스티커.
 
-ENGAGE  (5 reach / 3 peers / 2 buyers)
+교류  (도달 5 / 동료 3 / 손님 2)
   ...
 
-Say "write Tuesday" and I will draft it.
+"화요일 거 써줘"라고 하면 쓰겠습니다.
 ```
 
-Write the plan to `~/.claude/instagram/plan.md` so the other skills can read
-it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
-it.
+계획을 `~/.k-instagram/plan.md`에 써서 다른 스킬이 읽게 한다. 아무것도 예약하거나 올리지 않는다. 계획이고, 사용자가 실행한다.

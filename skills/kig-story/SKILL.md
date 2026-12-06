@@ -1,97 +1,74 @@
 ---
-name: ig-story
+name: kig-story
 description: >-
-  Write the day's Instagram Stories - the frame-by-frame sequence, which
-  stickers to use where, and the one that moves people into the DMs. Use when
-  the user says "stories", "what do I post on my story", "story sequence",
-  "poll idea", "I have nothing to story about", or wants to sell something
-  without making a post about it.
+  하루치 스토리 구성. 어떤 스티커를 어디에 쓰는지, 그리고 보는 사람이 먼저 말을 걸게 만드는
+  DM 흐름까지. "스토리 뭐 올리지", "스토리 구성", "설문 아이디어", "스토리로 팔기",
+  "story sequence", "poll idea" 같은 요청에 쓴다.
 ---
 
-# ig-story
+# kig-story
 
-Stories are not a smaller feed. The feed is how strangers find you. Stories are
-how the people who already follow you decide whether you are a person worth
-buying from, and they are the only surface on Instagram where a tap turns into
-a conversation in one move.
+스토리는 작은 피드가 아니다. 피드는 낯선 사람이 나를 찾는 곳이다. 스토리는 이미 팔로우하는 사람이 '이 사람한테서 사도 되겠다'를 정하는 곳이고, 탭 한 번이 대화로 바로 이어지는 유일한 자리다.
 
-Nobody outside your followers sees these, so the job is completely different:
-depth, not reach.
+팔로워 말고는 안 본다. 그래서 일이 완전히 다르다. 넓이가 아니라 깊이다.
 
-## The daily shape
+## 하루의 모양
 
-Three to seven frames a day. Beyond about seven, the tap-forward rate climbs
-and the last frames play to nobody, which is exactly where people put the ask.
+하루 3~7장. 7장을 넘으면 넘겨 버리는 비율이 오르고 마지막 장들은 아무도 안 보는데, 사람들은 바로 거기에 요청을 둔다.
 
 ```
-1       THE OPEN     something happening today, with a face or a hand in it.
-2-3     THE MIDDLE   the actual content: the process, the result, the mistake.
-4       THE ASK      one sticker. Poll, question box, quiz or link.
-5       THE CLOSE    the answer, the outcome, or tomorrow's setup.
+1       여는 장    오늘 일어나는 일. 얼굴이나 손이 나온다.
+2~3     가운데     실제 내용: 과정, 결과, 실수.
+4       요청       스티커 하나. 설문, 질문, 퀴즈, 링크 중 하나.
+5       닫는 장    답, 결과, 또는 내일 예고.
 ```
 
-Put the ask at frame 4, not frame 7. Completion drops with every tap and the
-ask should be seen by the people who are still there.
+요청은 7장이 아니라 4장에 둔다. 넘길 때마다 남는 사람이 준다. 아직 남아 있는 사람이 요청을 보게 한다.
 
-## The stickers, and what each is actually for
+## 스티커와 각각의 일
 
-| sticker | job | use when |
-| --- | --- | --- |
-| **Poll** | the cheapest tap there is | you want volume of response, not information |
-| **Question box** | harvesting the exact words people use | you need content ideas or objections, verbatim |
-| **Quiz** | teaching by letting them be wrong | there is a common misconception in the niche |
-| **Slider** | vibe check | nothing important. Fun, low value |
-| **Link** | the only clickable surface besides the bio | there is somewhere real to go |
-| **Countdown** | a deadline people can subscribe to | a launch, a live, a close date |
-| **Add yours** | reach beyond your followers, occasionally | the prompt is one anyone in the niche can answer |
+| 스티커 | 하는 일 | 쓸 때 |
+|---|---|---|
+| **설문** | 가장 싼 탭 | 정보보다 반응 수가 필요할 때 |
+| **질문** | 사람들이 쓰는 말을 그대로 모은다 | 콘텐츠 아이디어나 반론이 필요할 때 |
+| **퀴즈** | 틀리게 해서 가르친다 | 분야에 흔한 오해가 있을 때 |
+| **슬라이더** | 분위기 확인 | 중요한 것 없을 때. 가볍게 |
+| **링크** | 프로필 말고 유일하게 눌리는 곳 | 실제로 보낼 곳이 있을 때. 우리 사이트면 UTM을 붙인다 |
+| **카운트다운** | 구독할 수 있는 마감 | 출시, 라이브, 모집 마감 |
+| **참여하기(Add Yours)** | 가끔 팔로워 밖으로 퍼진다 | 분야의 누구나 답할 수 있는 질문일 때 |
 
-The question box is the most undervalued one in the list. Every answer is a
-caption, a Reel hook or a DM opener written in the audience's own words. Feed
-them to `/ig-reel` as formula #16.
+질문 스티커가 가장 저평가되어 있다. 답 하나하나가 캡션이고, 릴스 훅이고, DM 첫마디다. 보는 사람이 쓴 말 그대로다. `/kig-reel`에 공식 #16(받은 질문 그대로)으로 넘긴다.
 
-## Rules
+## 규칙
 
-- **A face or a hand in the first frame.** Text on a coloured background gets
-  tapped through, and the first frame decides whether the rest get watched.
-- **One idea per frame.** Reading a paragraph on a story is not a thing anyone
-  does.
-- **Keep text inside the middle.** On 1080x1920, nothing above y=250 or below
-  y=1600. The profile row sits on top and the reply bar sits underneath.
-- **Talk to one person.** "You" singular. Stories are the closest thing to a
-  DM that is not one.
-- **Do not repost your own feed post to stories with no comment.** It is the
-  single most ignored frame on the platform. If you are pointing at a post, say
-  what happened in the comments and why it is worth going back for.
-- **Sell on stories, not in posts.** Three frames of context, one frame of
-  offer, one frame of proof. That sequence sells more than a feed post about
-  the same thing and costs you no reach.
+- **첫 장에 얼굴이나 손.** 색 배경에 글자만 있으면 넘겨진다. 첫 장이 나머지를 볼지 정한다.
+- **장마다 생각 하나.** 스토리에서 문단을 읽는 사람은 없다.
+- **글자는 가운데에.** 1080×1920에서 위 250px(계정 줄)와 아래 320px(답장 칸)를 비운다. `python3 ../kig-reel/safezone.py story`로 가이드를 만든다.
+- **한 사람에게 말한다.** '여러분'보다 '당신', 또는 말투 프로필의 호칭으로. 스토리는 DM이 아닌 것 중 DM에 가장 가깝다.
+- **내 피드 게시물을 말없이 스토리에 다시 올리지 않는다.** 가장 많이 넘겨지는 장이다. 게시물을 가리킬 거면 댓글에서 무슨 일이 있었는지, 왜 돌아가 볼 만한지 말한다.
+- **파는 건 게시물이 아니라 스토리에서.** 맥락 세 장, 제안 한 장, 증거 한 장. 같은 내용의 피드 게시물보다 많이 팔리고 도달은 깎지 않는다.
+- **광고·협찬 스토리**는 화면에 '광고' 또는 '협찬'을 한국어로 보이게 쓴다.
 
-## The DM funnel, done honestly
+## DM 흐름, 정직하게
 
-The sequence that works: a story that names a problem, a question box or a poll
-that lets people say "that's me", and then a reply to each person who answered.
-The conversation starts because they spoke first.
+통하는 순서: 문제를 말하는 스토리, '그게 나'라고 답할 수 있는 질문이나 설문, 그리고 답한 사람 하나하나에게 답장. 대화는 그들이 먼저 말해서 시작된다.
 
-Automated keyword DM replies are a real, supported feature for professional
-accounts, through Instagram's own tools and approved partners. Bulk DMing
-people who did not interact is not, and it is what gets accounts restricted.
-The rule is simple: **they act first, then you reply.**
+키워드 자동 응답은 프로페셔널 계정에 인스타그램 자체 기능이나 승인된 파트너(ManyChat 등)로 제공되는 정식 기능이다. 상호작용하지 않은 사람에게 대량으로 DM을 보내는 것은 아니고, 그게 계정이 제한되는 길이다. 규칙은 간단하다. **그들이 먼저 움직이고, 그다음 내가 답한다.**
 
-## Output
+## 결과
 
-The frames in order, each with what is on screen, what is said, and which
-sticker, plus what to do with the answers:
+장을 순서대로, 화면에 무엇이 나오는지, 무엇을 말하는지, 어떤 스티커인지, 그리고 답을 어떻게 쓸지:
 
 ```
-STORIES  ·  Tuesday  ·  5 frames
+스토리 · 화요일 · 5장
 
-1  [selfie, walking]      "Third refund request this year. Same reason."
-2  [screen recording]     the clause, highlighted
-3  [talking]              "Approval is a feeling. Delivery is a date."
-4  [poll]                 "Have you been burned by a late approval?"  Yes / Not yet
-5  [text on photo]        "Reply and I will send you the clause."
+1  [셀카, 걷는 중]     "올해 세 번째 환불 요청. 이유는 매번 같아요."
+2  [화면 녹화]         계약서의 그 조항, 형광펜
+3  [말하는 장면]       "승인은 기분이고, 납품은 날짜예요."
+4  [설문]              "늦은 승인 때문에 곤란했던 적 있으세요?"  있다 / 아직
+5  [사진 위 글]        "답장 주시면 그 조항 보내 드릴게요."
 
-After: everyone who votes Yes gets a reply. That is the whole funnel.
+그다음: '있다'를 누른 사람 모두에게 답장. 그게 흐름 전부다.
 ```
 
-Nothing is posted. The user posts it.
+아무것도 올리지 않는다. 사용자가 올린다.

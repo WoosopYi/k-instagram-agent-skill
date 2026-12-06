@@ -1,67 +1,54 @@
-# voice.md
+# voice.md (말투 프로필)
 
-Copy this to `~/.claude/instagram/voice.md` and fill it in. Every skill in the
-pack reads it. Ten minutes here is the difference between scripts you shoot and
-scripts you rewrite.
+이 파일을 `~/.k-instagram/voice.md`로 복사해 채운다. 묶음의 모든 스킬이 읽는다. 여기 10분이 바로 찍을 대본과 다시 써야 할 대본의 차이다.
 
-If you would rather not fill it in by hand, send Claude three of your own reels
-or captions and say "write my voice.md from these". That works better than
-guessing at the answers.
+손으로 채우기 싫으면 내 릴스나 캡션 세 개를 Claude(또는 Codex)에게 보내고 "이걸로 내 voice.md 써줘"라고 한다. 답을 짐작해 채우는 것보다 낫다.
 
-This file matters more on Instagram than anywhere else, because you have to say
-the words out loud. A line you would never say is not a draft, it is a retake.
+인스타그램에서는 이 파일이 다른 어디보다 중요하다. 소리 내어 말해야 하기 때문이다. 내가 절대 안 할 말은 초안이 아니라 재촬영이다.
 
 ---
 
-## Who I am
+## 나는 누구
 
-- **Name:**
-- **Handle:**
-- **What I do, in one sentence:**
-- **Who I am talking to:** (be specific: "photographers charging under $2,000",
-  not "creatives")
-- **What I sell:**
+- **이름(또는 가게·브랜드 이름):**
+- **핸들:**
+- **하는 일, 한 문장:**
+- **누구에게 말하나:** (구체적으로. "창업자"가 아니라 "성수동에서 1인 카페를 연 지 1년 안 된 사장님")
+- **파는 것 / 알리는 것:**
 
-## What I sound like
+## 나는 어떻게 말하나
 
-- **Three of my own reels or captions that sound most like me:** (paste them)
-- **On camera I am:** (fast and loud / dry / calm / funny / deadpan)
-- **Words I actually use:**
-- **Words I would never say out loud:**
-- **Do I swear:** (yes / mild / no)
-- **Emoji in captions:** (never / one, rarely / freely)
-- **Face on camera:** (always / sometimes / faceless)
-- **Voiceover or to-camera:**
-- **Pace:** (words per minute, if you have timed yourself reading a script.
-  `beats.py --wpm` uses this. Most people are between 150 and 200.)
+- **나답게 쓴 내 릴스나 캡션 세 개:** (붙여 넣는다)
+- **존댓말 수준:** (~습니다 / ~요 / 반말 / 섞어서. 캡션과 영상이 다르면 둘 다 적는다)
+- **보는 사람을 부르는 말:** (여러분 / 님 / 사장님 / 부르지 않음)
+- **나를 부르는 말:** (저 / 저희 / 나 / 우리 / 가게 이름)
+- **화면 속 나는:** (빠르고 큰 소리 / 건조함 / 차분함 / 웃김 / 무표정)
+- **실제로 쓰는 말:**
+- **절대 안 쓰는 말:** (예: 꿀팁, 대박, 여러분 안녕하세요)
+- **이모지:** (안 씀 / 가끔 하나 / 자유롭게)
+- **얼굴:** (항상 / 가끔 / 안 나옴, 손과 화면만)
+- **목소리:** (직접 말함 / 내레이션 / 자막만, 말없는 릴스)
+- **말 속도:** (대본을 소리 내어 읽고 잰 분당 음절. `beats.py --spm`이 쓴다. 대개 280~380)
+- **사투리나 입버릇:**
 
-## My positions
+## 내 입장
 
-Three to five things I believe that some of my audience does not. These are
-where the good reels come from.
+내 시청자 일부는 동의하지 않을, 내가 믿는 것 3~5개. 의견 릴스의 재료다.
 
 1.
 2.
 3.
 
-## Off limits
+## 경계
 
-- **Topics I do not post about:**
-- **Clients, numbers or names I cannot say publicly:**
-- **Claims I am not allowed to make:** (regulated industry, employer policy, NDA)
+- **다루지 않는 주제:**
+- **이름을 대지 않는 사람·회사:**
+- **협찬·광고 원칙:** (받는지, 받으면 어떻게 밝히는지)
+- **지켜야 할 사실:** (공개하지 않는 매출, 손님 정보 등)
 
-## Proof I can use
+## 숫자 창고
 
-Real numbers, outcomes and stories I am happy to put my name on. The skills will
-never invent one, so if this section is empty, every draft comes back with
-`{{your number}}` in it.
+릴스에 쓸 수 있는 진짜 숫자. 스킬은 숫자를 지어내지 않는다. 여기 없으면 `{{숫자}}`로 비워 두고 묻는다.
 
--
--
--
-
-## The ask
-
-- **My keyword CTA, if I use one:** (one word, sayable, no spaces)
-- **What the keyword sends them:**
-- **Where my link goes:**
+- 
+- 

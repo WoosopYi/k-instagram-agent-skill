@@ -1,178 +1,127 @@
 ---
-name: ig-viral
+name: kig-viral
 description: >-
-  Go and find the reels that are actually working right now in the user's
-  niche, rank them by how far each beat its own account, name the hook formula
-  each one used, and turn that into a swipe file they can shoot from. Use when
-  the user says "find viral videos", "what's working right now", "what are
-  people posting in my niche", "reverse engineer this account", "build me a
-  swipe file", "why is this reel doing numbers", or asks what to make next and
-  has no evidence to answer with.
+  내 분야에서 지금 통하는 릴스를 찾아, 그 계정 평소 조회수 대비 몇 배였는지로 순위를 매기고,
+  훅 공식을 짚어 참고 파일(스와이프 파일)을 만든다. "요즘 뭐가 터져", "떡상 릴스 찾아줘",
+  "경쟁 계정 분석", "이 릴스 왜 잘됐어", "참고할 릴스", "find viral reels", "swipe file" 같은
+  요청과, 다음에 뭘 만들지 근거 없이 고민할 때 쓴다.
 ---
 
-# ig-viral
+# kig-viral
 
-The research skill. Everything else in this pack writes; this one goes and
-looks. Run it monthly, not daily. Formulas last a season.
-
-One tool lives in this folder and it runs:
+조사 스킬이다. 이 묶음의 다른 스킬은 쓰고, 이 스킬은 보러 간다. 매일이 아니라 한 달에 한 번 돌린다. 공식은 한 철을 간다.
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 swipe.py captured.tsv --out ~/.k-instagram/swipe.md
 ```
 
-## The one idea that makes this worth doing
+## 이게 할 만한 이유
 
-**Raw views are not evidence.** An account with two million followers doing
-400,000 views had a quiet Tuesday. An account with four thousand followers
-doing 400,000 views found something, and that something is copyable.
+**조회수 자체는 증거가 아니다.** 팔로워 200만 계정의 40만 회는 조용한 화요일이었다. 팔로워 4천 계정의 40만 회는 무언가를 찾은 것이고, 그 무언가는 따라 할 수 있다.
 
-So everything here ranks on the **outlier multiple**: views divided by that
-account's own recent median. Anything above 3x is a signal. Anything below 1.5x
-is that account's normal day and it teaches you nothing, no matter how big the
-number looks.
+그래서 모든 것을 **평소 대비 배수**로 본다. 조회수 ÷ 그 계정 최근 조회수의 중앙값. 3배가 넘으면 신호다. 1.5배 아래면 그 계정의 평소 하루이고, 숫자가 아무리 커도 배울 게 없다.
 
-Collect accounts **within about 10x of the user's own size**. A formula that
-works at 2M followers often works because it is at 2M followers.
+사용자 계정과 **규모가 10배 안쪽인 계정**을 모은다. 200만 팔로워에서 통하는 공식은 200만 팔로워라서 통하는 경우가 많다.
 
-## Step 1: pick the accounts
+## 1단계: 계정 고르기
 
-Ask the user for 6 to 12 accounts, or propose them and get approval:
+사용자에게 6~12개를 받거나, 제안하고 허락을 받는다.
 
-- **4 direct** - same niche, same offer, slightly ahead.
-- **4 adjacent** - different niche, same audience. This is where formats get
-  borrowed from before anybody in the niche has them.
-- **2 to 4 outsized** - much bigger accounts, for format only, never for
-  cadence or tone.
+- **직접 4곳**: 같은 분야, 같은 것을 팔고, 조금 앞서 있다.
+- **인접 4곳**: 다른 분야, 같은 시청자. 형식은 분야 안에 들어오기 전에 여기서 먼저 보인다.
+- **큰 계정 2~4곳**: 형식만 본다. 올리는 빈도나 말투는 따라 하지 않는다.
 
-Also ask them to open their own **Saved collection**. It is the fastest and
-most relevant corpus that exists and it is already filtered by their taste.
+사용자의 **저장한 게시물**도 열어 보라고 한다. 사용자 취향으로 이미 걸러진, 가장 빠르고 가장 맞는 자료다.
 
-## Step 2: go and look
+## 2단계: 보러 가기
 
-Use whatever browsing tool this session actually has: an in-app browser, a
-browser extension connected to the user's own Chrome, or a computer-use tool.
-There is no API for this and there does not need to be, because the volume is
-small enough to read.
+이 세션에 있는 브라우저 도구를 쓴다. 앱 안 브라우저, 사용자 크롬에 연결된 확장, 컴퓨터 조작 도구. API는 없고 필요도 없다. 읽을 만큼 적은 양이다.
 
-**Rules that are not negotiable:**
+**타협하지 않는 규칙:**
 
-- **Never log into Instagram on the user's behalf and never ask for a
-  password.** If a page needs a login, the user is the one who is already
-  logged in. Drive their browser with them present, or ask them to paste.
-- **This is reading, not scraping.** Ten accounts, a dozen reels each, at human
-  speed. Automated collection at volume violates Instagram's Terms of Use and
-  gets accounts action-blocked. Do not build a crawler, do not use a scraping
-  service, and do not loop this in the background.
-- **Copy the formula, never the video.** The hook shape, the structure, the
-  length, the pattern of cuts. Not their script, not their voice, not their
-  edit. Attribute every row in the swipe file to the account it came from.
+- **사용자 대신 인스타그램에 로그인하지 않고, 비밀번호를 묻지 않는다.** 로그인이 필요하면 이미 로그인한 사람은 사용자다. 사용자가 보는 앞에서 사용자 브라우저를 움직이거나, 사용자가 붙여 넣게 한다.
+- **긁어 오기가 아니라 읽기다.** 계정 10곳, 각 12개 안팎, 사람 속도로. 대량 자동 수집은 인스타그램 이용약관 위반이고 계정이 제한된다. 크롤러를 만들지 않고, 수집 서비스를 쓰지 않고, 뒤에서 반복 실행하지 않는다.
+- **형식을 가져오고 영상은 가져오지 않는다.** 훅 모양, 구성, 길이, 컷 패턴. 대본, 목소리, 편집은 가져오지 않는다. 참고 파일의 모든 줄에 출처 계정을 적는다.
 
-**What to capture per reel**, in the creator's own words:
+**릴스마다 적을 것**, 그 계정이 쓴 말 그대로:
 
-| field | notes |
-| --- | --- |
-| account | handle |
-| followers | from the profile |
-| median | eyeball the last 12 reels and take the middle view count |
-| views | this reel |
-| hook | the first line, spoken or on screen, verbatim including bad grammar |
-| on-screen | the first text card, if different |
-| length | seconds |
-| cta | what they asked for at the end |
+| 열 | 메모 |
+|---|---|
+| 계정 | 핸들 |
+| 팔로워 | 프로필에서. '2.1만'처럼 적어도 된다 |
+| 중앙값 | 최근 릴스 12개를 훑어 가운데 조회수 |
+| 조회수 | 이 릴스 |
+| 훅 | 첫 말이나 첫 화면 문구, 맞춤법이 틀려도 그대로 |
+| 길이 | 초 |
 
-Median is the important one. Without it you are back to ranking by follower
-count, which is the thing this skill exists to stop.
+중앙값이 가장 중요하다. 없으면 팔로워 수로 순위를 매기게 되고, 그건 이 스킬이 없애려는 습관이다.
 
-**When Instagram will not show you enough:** the same hook grammar runs on
-YouTube Shorts, where view counts and transcripts are public and no login is
-involved. It is a legitimate second corpus, and the spoken hook is easier to
-get:
+**인스타그램이 충분히 안 보여 줄 때:** 같은 훅 문법이 유튜브 쇼츠에서도 돈다. 쇼츠는 조회수와 자막이 로그인 없이 공개되어 있어 말한 훅을 얻기 쉽다. 두 번째 자료로 정당하다.
 
 ```bash
-# view counts for a channel's shorts
+# 채널 쇼츠의 조회수
 python3 -m yt_dlp --flat-playlist --playlist-end 40 -J \
   "https://www.youtube.com/@HANDLE/shorts" > channel.json
 
-# the spoken first line of one short, from its auto-captions
-python3 -m yt_dlp --skip-download --write-auto-subs --sub-langs "en.*" \
+# 쇼츠 하나의 첫 말 (자동 자막, 한국어)
+python3 -m yt_dlp --skip-download --write-auto-subs --sub-langs "ko.*" \
   --sub-format json3 -o hook "https://www.youtube.com/watch?v=VIDEO_ID"
 ```
 
-Take every caption word with a timestamp under 3.0 seconds. That is the hook,
-as said, not as written.
+자막에서 3.0초 전에 나온 말을 모두 모은다. 그게 쓴 훅이 아니라 말한 훅이다. `yt_dlp`는 따로 설치해야 하고(`pip install yt-dlp`), 유튜브 약관 안에서 소량만 쓴다.
 
-## Step 3: rank it
+## 3단계: 순위 매기기
 
-Fill a tab-separated file with a header row and run the script:
+탭으로 구분한 파일(TSV)을 머리줄과 함께 채운다. 한국어 열 이름도 된다. 구글 시트에서 복사해 붙이면 탭으로 들어간다.
 
 ```
-account	followers	median	views	hook
-@someone	48000	11000	412000	nobody tells you your first 30 reels are supposed to flop
+계정	팔로워	중앙값	조회수	훅
+@cafe_a	4800	1100	41200	아직도 원두를 1kg씩 사세요?
 ```
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 swipe.py captured.tsv --out ~/.k-instagram/swipe.md
 ```
 
-It computes the outlier multiple, names the hook formula using the same 26
-formulas `/ig-reel` writes from, scores each hook with `hookscore.py`, and
-prints what separates the top third from the bottom third.
+평소 대비 배수를 계산하고, `/kig-reel`이 쓰는 공식 31개로 훅 공식을 짚고, `hookscore.py`로 훅을 채점하고, 상위 1/3과 하위 1/3의 차이를 보여 준다.
 
-## Step 4: say what it means, carefully
+## 4단계: 뜻을 조심해서 말한다
 
-Report three things and no more:
+세 가지만 말한다.
 
-1. **Which formulas over-index** in the top third, with counts. Two formulas
-   appearing four times each across six accounts is a finding. One appearing
-   twice is not.
-2. **What the top third have in common structurally** that the bottom third do
-   not: hook length, whether the payoff is visual, whether the first frame
-   moves, where the ask is.
-3. **The unclassified rows.** Every hook the classifier could not name is
-   either noise or a formula that is not in `hooks.json` yet. Read them by
-   hand. This is the most valuable column in the output and it is the reason
-   the script prints the count.
+1. **상위 1/3에 몰린 공식**과 개수. 계정 여섯 곳에서 두 공식이 네 번씩 나오면 발견이다. 한 공식이 두 번이면 아니다.
+2. **상위가 공통으로 가진 구조**를 하위와 비교해서. 훅 길이, 보상이 화면으로 보이는지, 첫 프레임이 움직이는지, 요청이 어디 있는지.
+3. **미분류.** 공식에 안 걸린 훅은 소음이거나 `hooks.json`에 아직 없는 공식이다. 직접 읽는다. 결과에서 가장 값진 칸이고, 도구가 개수를 따로 보여 주는 이유다.
 
-Then state the sample size and the confidence in plain words. Forty reels
-across six accounts supports a claim. Twelve does not, and saying so is the
-difference between research and horoscopes.
+표본 크기와 확신 정도를 쉬운 말로 말한다. 계정 여섯 곳의 릴스 40개면 주장을 받칠 수 있다. 12개면 못 받친다. 그 차이를 말하는 것이 조사와 운세의 차이다.
 
-## Step 5: turn it into something to shoot
+## 5단계: 찍을 거리로 바꾼다
 
-For the top three formulas, write **the user's version**: their own story,
-their own number, in the shape that is working. Hand each one to `/ig-reel`
-with the formula id already chosen.
+상위 공식 셋마다 **사용자 버전**을 쓴다. 사용자 이야기, 사용자 숫자를 통하는 모양에 넣는다. 공식 번호를 정해서 `/kig-reel`에 넘긴다.
 
-Never hand back "make a reel like this one". Hand back a hook line they could
-say tomorrow.
+"이 릴스처럼 만드세요"라고 돌려주지 않는다. 사용자가 내일 말할 수 있는 훅 문장으로 돌려준다.
 
-## Output
+## 결과
 
 ```
-SWIPE  ·  38 reels  ·  7 accounts  ·  baseline: account median
+참고 릴스 · 38개 · 계정 7곳 · 기준: 계정 중앙값
 
-OUTLIERS (above 3x)
-  38.4x  hook 86  #3  Nobody Tells You   @acct_a    412,000  (median 10,700)
-  11.2x  hook 79  #9  The Steal          @acct_c    180,000  (median 16,100)
+평소 대비 3배 넘음
+   37.5배  훅 81  #27 아직도           @cafe_a     41,200  (중앙값 1,100)
+   30.0배  훅 30  #28 현직자가 알려 주는 @barista_c 96,000
   ...
 
-WHAT IS OVER-INDEXING
-  #3 Nobody Tells You   x5 in the top third, 0 in the bottom
-  #2 Negative Command   x4
-  median hook length    8 words up top, 19 at the bottom
+몰린 공식
+  #27 아직도         상위 1/3에 5번, 하위에 0번
+  훅 길이 중앙값      상위 2.9초 / 하위 1.1초
 
-UNCLASSIFIED (6)
-  Two of these are the same shape and it is not in hooks.json: a hook that
-  opens on someone else's comment read out loud. Worth adding.
+미분류 (6)
+  둘이 같은 모양인데 hooks.json에 없다: 남의 댓글을 읽어 주며 시작하는 훅. 더할 만하다.
 
-YOUR VERSION
-  #3  "Nobody tells you the first 20 proposals are supposed to lose."
-  ...
+사용자 버전
+  #27  "아직도 견적서를 한글 파일로 보내세요?"
 ```
 
-Write the swipe file to `~/.claude/instagram/swipe.md`. `/ig-reel` and
-`/ig-plan` both read it, which is the point: after this runs once, the rest of
-the pack is working from the user's own evidence instead of from defaults.
+참고 파일은 `~/.k-instagram/swipe.md`에 쓴다. `/kig-reel`과 `/kig-plan`이 읽는다. 한 번 돌리고 나면 나머지 스킬이 기본값이 아니라 사용자 분야의 증거로 일한다.
 
-Nothing is posted, followed, liked or messaged by this skill. It reads.
+이 스킬은 아무것도 게시하지 않고, 팔로우하지 않고, 좋아요를 누르지 않고, 메시지를 보내지 않는다. 읽기만 한다.

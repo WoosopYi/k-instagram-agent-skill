@@ -1,103 +1,77 @@
 ---
-name: ig-carousel
+name: kig-carousel
 description: >-
-  Build an Instagram carousel - the cover that earns the swipe, slide-by-slide
-  copy, and the 1080x1350 files to upload. Use when the user says "carousel",
-  "slides", "swipe post", "turn this into a carousel", or has a list-shaped or
-  step-shaped idea that would die as a single image.
+  넘겨 보는 캐러셀(카드뉴스)을 만든다. 넘기게 만드는 표지, 장마다 한 생각, 저장되는 요약 장,
+  요청 한 장, 그리고 1080×1440(3:4) 업로드 파일까지. "카드뉴스", "캐러셀", "슬라이드 게시물",
+  "넘기는 게시물", "carousel", "swipe post" 같은 요청이나, 단계·목록 모양의 아이디어가
+  사진 한 장으로는 죽을 때 쓴다.
 ---
 
-# ig-carousel
+# kig-carousel
 
-Carousels are the highest-dwell format on the grid, because a swipe is an
-interaction and a scroll is not. They also get a second chance: Instagram can
-show a carousel again starting from a later slide to someone who did not engage
-the first time, so slide two has to stand on its own as well.
+캐러셀은 그리드에서 가장 오래 머무르게 하는 형식이다. 넘기는 것은 상호작용이고 스크롤은 아니기 때문이다. 기회도 두 번이다. 인스타그램은 반응하지 않은 사람에게 같은 캐러셀을 뒤 장부터 다시 보여 주기도 한다. 그래서 2장도 혼자 설 수 있어야 한다.
 
-The format rewards one idea broken into steps. It punishes a caption cut into
-pieces.
+이 형식은 단계로 나눈 생각 하나에 보상을 주고, 캡션을 잘라 붙인 것에는 벌을 준다.
 
-## When to use it instead of a Reel
+## 릴스 대신 캐러셀을 쓸 때
 
-Use a carousel when the idea has **sequence and needs to be re-read**: steps, a
-framework with parts, a before and after, a list worth screenshotting. Use a
-Reel when the idea has motion, a face, or a payoff that has to be seen
-happening.
+생각에 **순서가 있고 다시 읽혀야 할 때**: 단계, 부분이 있는 틀, 전후 비교, 캡처해 둘 만한 목록. 움직임이나 얼굴이 있거나, 보상이 일어나는 장면을 봐야 하면 릴스다.
 
-If the idea is one claim, it is neither. Hand it to `/ig-reel` and say so.
+주장 하나뿐이면 둘 다 아니다. `/kig-reel`로 넘기고 그렇게 말한다.
 
-## Structure
+## 구성
 
-6 to 10 slides. The cap is 20 and 20 is almost always a book nobody finishes.
-Under 5 and the swipe never starts.
+6~10장. 한도는 20장이지만 20장은 아무도 끝까지 안 읽는 책이다. 5장 미만이면 넘기기가 시작되지 않는다.
 
 ```
-1         COVER     the hook. 6 words or fewer, at a size that is legible in
-                    the grid at thumbnail. One line of promise under it.
-2         THE STAKE why this matters, in one sentence. This slide is also a
-                    second cover, so it cannot be setup.
-3 to N    ONE IDEA PER SLIDE. A headline of 3 to 7 words, at most 25 words
-                    under it. If a slide needs a paragraph, it is two slides.
-N+1       RECAP     the whole thing as a list. This is the screenshot slide.
-LAST      CTA       one action. Save, comment a keyword, or follow. One.
+1         표지     훅. 12자 안팎, 그리드 썸네일에서도 읽히는 크기. 아래에 약속 한 줄.
+2         걸린 것  왜 중요한지 한 문장. 이 장은 두 번째 표지이기도 해서 도입이면 안 된다.
+3 ~ N     장마다 한 생각. 제목 6~16자, 아래 글 60자 이내. 문단이 필요하면 두 장이다.
+N+1       요약     전체를 목록으로. 사람들이 캡처하고 보내는 장이다.
+마지막    요청     행동 하나. 저장, 댓글 키워드, 팔로우 중 하나.
 ```
 
-## Slide copy rules
+## 장 문구 규칙
 
-- **The cover is 80% of the result.** Six words. Big. Nothing on the deck saves
-  a cover nobody swipes.
-- **Design for the grid crop.** The profile grid crops to a portrait rectangle
-  that is taller than it is wide, and the exact ratio has moved more than once.
-  Build at 1080x1350 and keep the cover text well inside the middle, clear of
-  the outer 120 pixels on every side, and the crop stops mattering.
-- **Number the slides** (3/8). Completion goes up when people can see the end.
-- **No slide is a paragraph.** If it cannot be said in 25 words, split it.
-- **The recap slide is the one people screenshot and send.** Sends are the
-  strongest signal you can earn. Make it standalone and readable with no
-  context.
-- **The handle on every slide**, small, bottom corner. Screenshots travel
-  without you.
-- **Alt text on the cover at minimum.** It is read by screen readers and by
-  Instagram.
+- **표지가 결과의 80%다.** 짧고 크게. 덱의 나머지가 아무리 좋아도 넘기지 않는 표지는 못 구한다.
+- **그리드에 맞춰 만든다.** 2025년부터 프로필 그리드는 **3:4**로 보인다. 앱으로 올릴 때는 1080×1440(3:4)으로 만드는 게 그리드에서 잘리지 않는다. 4:5(1080×1350)로 만들면 그리드에서 좌우가 조금 잘리고, 1:1은 좌우가 많이 잘린다. `python3 ../kig-reel/safezone.py feed45`(또는 `feed11`)로 잘리는 곳을 확인한다. 예약 발행 도구나 API로 올린다면 3:4를 받는지 먼저 확인한다(공식 API 문서는 4:5까지를 적는다).
+- **모든 장을 같은 비율로.** 캐러셀은 첫 장 비율로 나머지를 자른다.
+- **장 번호를 단다** (3/8). 끝이 보이면 끝까지 본다.
+- **문단인 장은 없다.** 60자 안에 못 하면 나눈다.
+- **요약 장은 캡처되고 보내지는 장이다.** 공유는 얻을 수 있는 가장 강한 신호다. 맥락 없이 혼자 읽히게 만든다.
+- **장마다 계정 이름을 작게 넣는다.** 캡처는 출처 없이 돌아다닌다.
+- **표지에는 대체 텍스트를 쓴다.** 화면 낭독기와 인스타그램이 읽는다.
 
-## Building the files
+## 한글 조판
 
-Instagram wants 1080x1350 (4:5), JPEG or PNG, up to 20 items. Build it as HTML
-and print each slide:
+- 줄바꿈은 낱말 중간에서 끊기지 않게 한다(웹이면 `word-break: keep-all`).
+- 휴대폰에서 실제 크기의 1/3로 읽힌다. 1080px 폭 기준 본문 36px 이상, 표지 제목 96px 이상.
+- 강조색은 하나만 쓴다. 프로젝트에 브랜드 스킬이나 디자인 시스템이 있으면 그것을 따르고 팔레트를 새로 만들지 않는다.
+- AI 이미지에 글자를 넣지 않는다. 한글은 깨진다. 글자는 HTML이나 디자인 도구에서 조판하고 이미지는 배경으로만 쓴다.
 
-```bash
-# one <section> per slide, 1080x1350, page-break-after: always
-# then Chrome headless --print-to-pdf, or any HTML-to-image you already use
-```
+## 파일 만들기
 
-Write the HTML with `width:1080px; height:1350px`, a single accent colour, and
-type no smaller than 32px, because this is read on a phone at a third of its
-real size. If the project has a brand skill or a design system, use it and do
-not invent a palette.
+인스타그램은 JPEG나 PNG, 최대 20장을 받는다. 가장 쉬운 길은 Canva, Figma, 키노트다. 코드로 만들려면 HTML에서 장마다 `<section>`을 1080×1440으로 그리고 크롬 헤드리스로 장마다 캡처한다.
 
-## Output
+## 결과
 
-The slide-by-slide copy first, as a numbered list the user can read in ten
-seconds and edit before anything is rendered. Then the **caption**, which for a
-carousel is Job B in `/ig-caption`: the caption is doing work here, because the
-cover has already used its six words.
+먼저 장별 문구를 번호 목록으로 보여 준다. 사용자가 10초 안에 읽고 렌더 전에 고칠 수 있게. 그다음 **캡션**. 캐러셀 캡션은 `/kig-caption`의 B형이다. 표지가 짧은 말을 이미 다 썼으니 캡션이 일을 한다.
 
-Run both through `/ig-human`. Build the files only after the user approves the
-copy.
+둘 다 `/kig-human`을 거친다. 사용자가 문구를 허락한 뒤에만 파일을 만든다.
 
 ```
-CAROUSEL  ·  8 slides
+캐러셀 · 8장 · 1080×1440
 
-1  COVER   THE $18,000 CLAUSE
-           One line I now put in every contract.
-2  STAKE   I approved the work. They asked for the money back nine days later.
-3          WHAT IT SAYS
-           Payment on delivery, not on approval.
+1  표지    1,800만 원짜리 한 줄
+           모든 계약서에 넣는 문장
+2  걸린 것  작업을 끝내고 열흘 뒤 잔금을 못 받았다
+3          문장 그대로
+           잔금은 승인일이 아니라 납품일 기준
 ...
-7  RECAP   All four lines, in order.
-8  CTA     Comment CONTRACT and I will send the full clause.
+7  요약    네 줄 전부, 순서대로
+8  요청    댓글에 '계약서'라고 남기면 전체 문장을 보냅니다
 
-Caption: Job B, hook in line 1, one ask, 3 tags.
+캡션: B형, 첫 줄 훅, 요청 하나, 해시태그 3개.
 ```
 
-Nothing is uploaded. The user posts it.
+아무것도 올리지 않는다. 사용자가 올린다.

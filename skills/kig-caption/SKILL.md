@@ -1,119 +1,106 @@
 ---
-name: ig-caption
+name: kig-caption
 description: >-
-  Write the Instagram caption - the line that survives the "... more" cut, the
-  body, the single ask, the search terms and the three hashtags - and lint it
-  before it goes out. Use when the user says "write the caption", "caption this",
-  "what do I put in the description", has a reel or a carousel ready and needs
-  the text, or asks about hashtags.
+  인스타그램 캡션을 쓰고 점검한다. 피드에서 '더 보기' 앞에 보이는 부분을 한글 폭으로
+  계산해 보여 주고, 해시태그 5개 한도, 요청 하나, 댓글 키워드 일치, 광고·협찬 표기 위치
+  (공정위 지침), 눌리지 않는 링크, 보이지 않는 문자를 점검한다. "캡션 써줘", "캡션 점검",
+  "해시태그 몇 개", "협찬 표기", "write a caption", "hashtags" 같은 요청에 쓴다.
 ---
 
-# ig-caption
+# kig-caption
 
-One tool lives in this folder and it runs:
+이 폴더의 도구는 실제로 돌아간다.
 
 ```bash
 python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 caption.py caption.txt --keywords "홈카페,핸드드립" --keyword 레시피
+python3 caption.py caption.txt --ad                # 광고·협찬 게시물
+python3 caption.py caption.txt --handle my_cafe    # 피드 첫 줄에서 계정 이름 폭을 뺀다
 ```
 
-It prints the caption the way the feed prints it: the first 125 characters in a
-box, everything else behind the tap. Read that box before you read anything
-else you wrote.
+캡션을 피드가 보여 주는 대로 그린다. '더 보기' 앞부분을 상자에 넣어 보여 준다. 다른 것보다 그 상자를 먼저 읽는다.
 
-## First, decide which job this caption has
+## 한글은 덜 보인다
 
-This is the decision that ruins captions when it is skipped.
+원본은 '앞 125자가 보인다'고 했다. 그 숫자는 영문 기준이다. 한글은 한 글자가 영문의 두 배쯤 넓어서 같은 자리에 **60자 안팎**만 들어간다. 이 도구는 글자 수가 아니라 화면 폭으로 잰다(한글 2, 영문 1). 피드 첫 줄 앞에는 계정 이름도 붙는다. 정확한 길이는 기기와 글꼴 크기에 따라 다르니 처음 한 번은 휴대폰으로 보고 `--truncate`로 맞춘다.
 
-**Job A: the video already hooked them.** A Reel carries its own hook in the
-first two seconds, spoken and on screen. The caption is not a second hook and
-competing with the video is how you lose both. Its job is the ask, the context
-that makes the ask make sense, and the words people search.
+## 먼저 이 캡션의 일을 정한다
 
-**Job B: the caption is the content.** A photo, a single image, a carousel
-cover that opens a loop. Here line one is the hook and it works exactly like a
-Reel hook: concrete, short, and cut off at a cliff rather than mid-clause.
+이 결정을 건너뛰면 캡션이 망가진다.
 
-Ask which one you are writing. If the user has a Reel with a strong hook,
-write A and say why.
+**A형: 영상이 이미 붙잡았다.** 릴스는 첫 2초에 말과 화면으로 자기 훅을 갖고 있다. 캡션은 두 번째 훅이 아니다. 영상과 경쟁하면 둘 다 진다. 캡션이 할 일은 요청, 요청이 말이 되게 하는 맥락, 그리고 사람들이 검색하는 말이다.
 
-## The shape
+**B형: 캡션이 곧 내용이다.** 사진 한 장, 캐러셀 표지처럼 캡션이 이어서 말해야 하는 경우. 이때는 첫 줄이 훅이고 릴스 훅처럼 쓴다. 구체적으로, 짧게, 꾸밈말이 아니라 궁금한 지점에서 끊긴다.
+
+어느 쪽인지 묻는다. 릴스에 강한 훅이 있으면 A형으로 쓰고 이유를 말한다.
+
+## 모양
 
 ```
-Line 1      125 characters of visible space. Job A: the ask, plainly.
-            Job B: the hook.
-            Never a greeting, never a hashtag, never an emoji as the first
-            character.
-Body        short paragraphs, one line of white space between each. Two to six
-            of them. This is where the search terms live.
-The ask     one. Comment a keyword, save it, or DM. One.
-Hashtags    up to five, on their own line at the bottom, or none.
+첫 줄      '더 보기' 앞 60자 안팎. A형은 요청을 분명하게, B형은 훅.
+           인사, 해시태그, 이모지로 시작하지 않는다.
+본문       짧은 문단 2~6개, 문단 사이 한 줄 띄움. 검색어는 여기에 문장으로.
+요청       하나. 댓글 키워드, 저장, DM 중 하나.
+해시태그   5개까지, 맨 아래 따로. 없어도 된다.
 ```
 
-Limit is 2,200 characters and almost nothing needs 2,200. A caption that earns
-the tap and then delivers 600 characters beats one that delivers 1,800.
+한도는 2,200자이고, 그만큼 필요한 캡션은 거의 없다. 눌러 보게 만든 뒤 600자를 주는 캡션이 1,800자짜리보다 낫다.
 
-## Hashtags, honestly
+## 해시태그
 
-Hashtags are not a reach lever any more, and the platform has now said so with
-a product change. **Instagram capped hashtags at five per post on 18 December
-2025**, down from thirty, telling creators that "using fewer (up to 5) more
-targeted hashtags, rather than many generic ones" performs better. Adam Mosseri
-had already said in February 2025 that hashtags do not work to increase reach
-and are a label, not a distribution lever.
+인스타그램은 2025년 12월 18일부터 해시태그를 **게시물당 5개**로 줄였다. 해시태그는 도달을 늘리는 도구가 아니라 꼬리표다. 주제를 말하는 것 5개까지만 쓴다.
 
-So: up to five, specific, as topic labels. If the user has a block of twenty
-saved in their notes app, that block is now dead weight and the linter will
-fail it.
+`#맞팔`, `#선팔`, `#좋반`, `#소통`, `#일상`, `#데일리`, `#fyp`, `#viral`은 아무것도 설명하지 않는다. 뺀다. 맞팔 태그는 팔로워 수만 늘리고, 내 게시물에 관심 없는 팔로워가 늘어 도달이 오히려 나빠질 수 있다.
 
-`#viral`, `#fyp`, `#explorepage`, `#foryou` describe nothing. Cut them.
+## 해시태그보다 검색어
 
-## Search terms matter more than hashtags now
+인스타그램 검색은 캡션 본문을 읽는다. 찾히고 싶은 말을 사람이 칠 법한 꼴 그대로, 자연스러운 문장 안에 넣는다. '#홈카페레시피'를 맨 아래 묶음에 넣는 것보다 셋째 줄에 '홈카페 레시피'라고 쓰는 게 낫다. 한국어는 띄어쓰기에 따라 검색어가 갈린다('홈카페'와 '홈 카페'). 사람들이 많이 치는 꼴을 하나는 맞춘다. 도구가 띄어쓰기만 다른 경우를 따로 알려 준다.
 
-Instagram search reads the caption text. So the phrase the user wants to be
-found for goes in the caption as a phrase a human would type, in a sentence
-that reads normally. "Client proposals" as words in line three, not
-"#clientproposals" in a block at the bottom.
-
-Ask for two or three of those terms, then pass them to the linter:
+검색어 두세 개를 받아 점검기에 넣는다.
 
 ```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
+python3 caption.py draft.txt --keywords "홈카페 레시피,핸드드립"
 ```
 
-## Rules
+## 광고·협찬 표기 (한국)
 
-- **No link in the caption.** Captions are not clickable. A URL in the body is
-  dead text that says "I do not use this platform". Bio or DM.
-- **One ask.** Two asks is the same as none. `caption.py` counts them.
-- **The keyword ask needs a keyword people can type.** One word, no spaces, no
-  emoji, and say it out loud in the video too. `Comment CONTRACT` works.
-  `Comment "the contract guide"` does not.
-- **Write the first comment separately** if there is a link. Say so in the
-  receipt.
-- **Emoji as punctuation, not decoration.** The linter flags anything over
-  4 per 100 characters.
-- **Alt text is worth 20 seconds.** For carousels and photos, write it. It is
-  read by screen readers and by Instagram.
+돈을 받았거나, 제품을 받았거나, 할인·체험 같은 대가가 있으면 경제적 이해관계를 밝혀야 한다. 공정거래위원회 추천·보증 심사지침의 요지는 이렇다.
 
-## The loop
+- **'광고' 또는 '협찬'을 한국어로**, 알아보기 쉽게 쓴다. '#ad', 'sponsored', 'Thanks to'만으로는 부족하다.
+- **첫 부분에** 쓴다. 캡션 첫 줄 맨 앞, 또는 사진·영상 안. '더 보기' 뒤나 해시태그 묶음 속에 숨기면 안 된다.
+- **영상은 시작 부분에** 밝힌다. 긴 영상이나 라이브는 반복해서 밝힌다.
+- 인스타그램의 '유료 파트너십' 표시를 켜는 것과 별개로 캡션 첫 줄에도 쓰는 것이 안전하다.
 
-1. Decide Job A or Job B and say which.
-2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
-   anywhere else in the pack.
-4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
-   every WARN out loud rather than silently.
-5. Print the copy-ready block, then the receipt:
+`--ad`를 주거나 캡션에 '협찬', '제공받아', '원고료' 같은 말이 있으면 도구가 표기 위치를 점검한다. 법률 자문은 아니다. 애매하면 공정위 지침 원문을 확인한다.
+
+## 규칙
+
+- **캡션에 링크를 넣지 않는다.** 캡션 링크는 눌리지 않는다. 프로필 링크, 스토리 링크 스티커, DM으로 보낸다. `.co.kr`, `naver.me` 같은 주소도 도구가 잡는다.
+- **우리 사이트로 보내는 링크에는 UTM을 붙인다.** `utm_source=instagram&utm_medium=social&utm_campaign=<게시물 이름>`. 어느 게시물이 방문을 만들었는지 나중에 볼 수 있다.
+- **요청은 하나.** 둘이면 없는 것과 같다. 도구가 센다. 'DM으로 보내 드립니다'는 댓글 키워드 요청의 일부라 따로 세지 않는다.
+- **댓글 키워드는 휴대폰으로 치기 쉬운 한 낱말.** 띄어쓰기, 이모지, 긴 말은 안 된다. 영상에서도 같은 낱말을 말하거나 보여 준다. ManyChat 같은 자동 응답에 등록한 키워드와 글자 하나까지 같아야 한다. `--keyword`로 등록한 키워드를 주면 도구가 맞춰 본다.
+- **링크가 필요하면 첫 댓글을 따로 쓴다.** 영수증에 그렇게 적는다.
+- **이모지는 문장부호처럼.** 100자당 4개를 넘으면 도구가 짚는다.
+- **대체 텍스트는 20초면 쓴다.** 캐러셀과 사진에는 쓴다. 화면 낭독기와 인스타그램이 읽는다.
+- **보이지 않는 문자를 지운다.** AI가 쓴 글이나 다른 앱에서 복사한 글에는 폭 0 공백 같은 문자가 섞인다. 빈 줄을 만들려고 일부러 넣은 'ㅤ'는 그 줄에 혼자 있으면 괜찮다.
+
+## 순서
+
+1. A형인지 B형인지 정하고 말한다.
+2. 쓴다.
+3. `/kig-human`을 거친다. 캡션은 짧아서 상투어가 다른 어디보다 크게 들린다.
+4. `caption.py`를 검색어와 함께 돌린다. '실패'는 모두 고친다. '주의'는 조용히 넘기지 말고 고칠지 말지 말로 정한다.
+5. 바로 붙여 넣을 수 있는 캡션을 보여 주고, 영수증:
 
 ```
-CAPTION READY
-job:        A - the reel carries the hook
-visible:    118 of 125 characters used before the cut
-ask:        one, comment CONTRACT
-hashtags:   3
-search:     "client proposals" in line 3, "agency pricing" in line 5
-linter:     READY
+캡션 준비됨
+형:        A, 릴스가 훅을 갖고 있다
+보이는 부분: 폭 118 / 125 (한글 약 59자)
+요청:      하나, 댓글 ‘레시피’ (자동 응답 키워드와 같음)
+해시태그:   4개
+검색어:     '홈카페 레시피' 셋째 줄, '핸드드립' 다섯째 줄
+광고 표기:  해당 없음
+점검:      준비됨
 ```
 
-Nothing is posted. The user pastes it.
+게시하지 않는다. 사용자가 붙여 넣는다.

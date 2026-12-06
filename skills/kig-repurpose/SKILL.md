@@ -1,88 +1,70 @@
 ---
-name: ig-repurpose
+name: kig-repurpose
 description: >-
-  Turn one long asset - a YouTube video, podcast, livestream, newsletter, blog
-  post or client call - into a week of reels and carousels. Use when the user
-  says "repurpose this", "turn this into reels", "I have a video/podcast/
-  transcript", "cut this up", or pastes something long and wants it on
-  Instagram.
+  긴 자료 하나(유튜브 영상, 팟캐스트, 블로그·네이버 블로그 글, 뉴스레터, 강의, 라이브)를
+  각자 혼자 서는 릴스와 캐러셀 일주일 치로 바꾼다. "유튜브 영상으로 릴스 만들어줘",
+  "블로그 글 쪼개줘", "강의 내용으로 콘텐츠", "repurpose this", "turn this into reels"
+  같은 요청에 쓴다.
 ---
 
-# ig-repurpose
+# kig-repurpose
 
-One good long asset contains four to six posts. Most people extract one and
-throw the rest away.
+좋은 긴 자료 하나에는 게시물 네다섯 개가 들어 있다. 대부분 하나만 뽑고 나머지를 버린다.
 
-## Input
+## 입력
 
-A transcript, an article, a newsletter, a script, a call summary, a livestream.
-If the user gives a URL and this session has a transcript tool, use it;
-otherwise ask them to paste. Read the whole thing before extracting anything.
+대본, 글, 뉴스레터, 통화 요약, 라이브 기록. 사용자가 주소를 주고 이 세션에 자막을 가져올 도구가 있으면 쓰고, 없으면 붙여 넣어 달라고 한다. 무엇을 뽑기 전에 전부 읽는다.
 
-If the source is a video the user owns, ask for the file too. A Reel built on
-their own footage beats one built on their own words read again.
+자료가 사용자의 영상이면 파일도 달라고 한다. 사용자 자신의 화면으로 만든 릴스가 같은 말을 다시 읽은 릴스보다 낫다.
 
-## Extract, do not summarise
+## 요약하지 말고 뽑는다
 
-A summary of a video is not a Reel. Nobody wants the summary. Go through the
-asset and pull out the things that stand alone:
+영상의 요약은 릴스가 아니다. 요약을 원하는 사람은 없다. 자료를 훑으며 혼자 설 수 있는 것을 뽑는다.
 
-| pull | what it is |
-| --- | --- |
-| **Claims** | every sentence that would start an argument |
-| **Numbers** | every figure, cost, duration, percentage |
-| **Stories** | every moment with a person, a scene and a cost |
-| **Mechanisms** | every "the way this actually works is..." |
-| **Mistakes** | every admission of something that went wrong |
-| **Lines** | every sentence already quotable as-is |
+| 뽑을 것 | 무엇 |
+|---|---|
+| **주장** | 논쟁을 시작할 문장 |
+| **숫자** | 금액, 비용, 기간, 비율 |
+| **이야기** | 사람, 장면, 대가가 있는 순간 |
+| **원리** | "실제로는 이렇게 돌아갑니다" |
+| **실수** | 잘못된 일을 인정하는 대목 |
+| **문장** | 그대로 옮겨도 되는 문장 |
 
-List what you found, with counts, before writing anything. If the asset yields
-fewer than four items, it is thin, and four posts squeezed out of it will be
-thin too. Say that.
+무엇이든 쓰기 전에 찾은 것을 개수와 함께 보여 준다. 넷도 안 나오면 자료가 얇은 것이고, 거기서 짜낸 게시물 넷도 얇다. 그렇게 말한다.
 
-## Then pick the format per extract
+## 뽑은 것마다 형식을 정한다
 
-Not everything is a Reel.
+모든 게 릴스는 아니다.
 
-- **Claim, mistake, story** to a Reel. They need a voice and a face.
-- **Mechanism, numbered list** to a carousel. They need to be re-read.
-- **A quotable line** to a story frame, not a post.
+- **주장, 실수, 이야기**는 릴스. 목소리와 얼굴(또는 사람의 손과 화면)이 필요하다.
+- **원리, 번호 목록**은 캐러셀. 다시 읽혀야 한다.
+- **옮길 만한 문장**은 게시물이 아니라 스토리 한 장.
 
-## Then build the week
+## 일주일을 짠다
 
-Each extract becomes one post and each post stands completely on its own. The
-viewer has not seen the source and never will. Never write "as I said in my
-latest video". The post is the thing.
+뽑은 것 하나가 게시물 하나이고, 게시물은 각자 완전히 혼자 선다. 보는 사람은 원본을 본 적이 없고 앞으로도 안 볼 것이다. "지난 영상에서 말씀드린 것처럼"이라고 쓰지 않는다. 게시물이 곧 그것이다.
 
-Assign a hook formula from `ig-reel/hooks.json` to each and vary them. Five
-posts from one source with the same hook shape reads as a content mill, because
-it is one.
+각각에 `kig-reel/hooks.json`의 공식을 하나씩 붙이고 바꿔 가며 쓴다. 한 자료에서 나온 게시물 다섯 개가 같은 훅 모양이면 공장처럼 읽힌다. 실제로 공장이니까.
 
-If the source is the user's own video, **use the actual footage**. The clip
-where they said the thing, with the real reaction in it, beats a re-record
-every time. Cut on the sentence, not on the breath.
+자료가 사용자 영상이면 **실제 화면을 쓴다.** 그 말을 한 장면, 실제 반응이 담긴 장면이 다시 찍은 것보다 매번 낫다. 숨 쉬는 데가 아니라 문장에서 자른다. 남의 영상이면 화면을 가져오지 않고 내 말과 내 화면으로 다시 만들며, 출처를 캡션에 밝힌다.
 
-Order across the week so the strongest claim goes first, the story lands
-midweek, and the mechanism goes last, when the people who liked the earlier
-ones are watching for it.
+가장 센 주장을 먼저, 이야기는 주 중간에, 원리는 마지막에 둔다. 앞의 것을 좋아한 사람들이 기다리고 있을 때다.
 
-## Output
+## 결과
 
 ```
-SOURCE: "Why we killed discovery calls" (42 min podcast, 8,900 words)
+자료: "견적 상담 전화를 없앤 이유" (42분 팟캐스트, 약 1만 2천 자)
 
-FOUND  5 claims, 9 numbers, 3 stories, 4 mechanisms, 2 mistakes, 7 quotable lines
+찾은 것  주장 5, 숫자 9, 이야기 3, 원리 4, 실수 2, 문장 7
 
-WEEK
-TUE  REEL      #2  Negative Command  Stop running discovery calls
-                                     use the 14:20 clip, he laughs at the end
-WED  CAROUSEL  Job B caption         The 4-question form that replaced the call
-FRI  REEL      #21 Mid-Sentence      "...and he asked for a refund nine days later"
-SUN  REEL      #5  Time Collapse     Six hours a week back, one deleted link
+이번 주
+화  릴스     #2  하지 마세요      첫 상담 전화 하지 마세요
+                                 14:20 장면, 끝에 웃는다
+수  캐러셀   B형 캡션            전화를 대신한 질문 네 개
+금  릴스     #21 중간부터        "…그리고 열흘 뒤에 환불해 달라고 했어요"
+일  릴스     #5  시간 단축        일주일에 여섯 시간, 링크 하나 지웠을 뿐
 
-Say "write Tuesday" and I will draft it.
+"화요일 거 써줘"라고 하면 쓰겠습니다.
 ```
 
-Then draft on request, one at a time, each through `/ig-reel` and `/ig-human`.
-Do not dump four finished scripts at once. They will all sound the same and the
-user will shoot none of them.
+그다음 요청이 오면 하나씩, `/kig-reel`과 `/kig-human`을 거쳐 쓴다. 네 개를 한꺼번에 쏟아 내지 않는다. 다 같은 소리처럼 들리고 사용자는 하나도 안 찍는다.

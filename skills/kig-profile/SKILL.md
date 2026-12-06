@@ -1,82 +1,54 @@
 ---
-name: ig-profile
+name: kig-profile
 description: >-
-  Score an Instagram profile out of 100 against a 12-part rubric and rewrite
-  the parts that lose points - name field, bio, link, highlights, pinned three,
-  grid. Use when the user says "optimize my profile", "fix my bio", "score my
-  Instagram", "why don't people follow me", or pastes their profile and asks how
-  it reads.
+  인스타그램 프로필을 12개 항목 100점으로 채점하고, 점수를 잃은 순서대로 고쳐 쓴다(이름 칸,
+  소개, 고정 게시물, 링크, 하이라이트, 그리드). "프로필 점검", "소개글 고쳐줘", "이름 칸",
+  "팔로우가 안 늘어", "profile audit", "rewrite my bio" 같은 요청과, kig-audit이 '프로필
+  문제'라고 짚었을 때 쓴다.
 ---
 
-# ig-profile
+# kig-profile
 
-Almost everybody optimises the wrong thing here. The profile is not a
-storefront people browse. It is a **decision screen**, arrived at from one
-reel, and it gets about three seconds to answer one question: is there more of
-that here, and is it for me.
+거의 모두가 엉뚱한 것을 다듬는다. 프로필은 둘러보는 가게가 아니다. 릴스 하나를 보고 넘어온 사람이 **3초 안에** 한 가지를 정하는 화면이다. '여기 저런 게 더 있나, 나한테 맞나.'
 
-## Input
+## 입력
 
-Ask the user to paste or screenshot: the name field, the handle, the bio, what
-the link points to, the highlight names, what is pinned, and the first nine
-grid covers. A screenshot of the top of the profile plus the first two grid
-rows is enough for a first pass.
+사용자에게 붙여 넣거나 캡처해 달라고 한다. 이름 칸, 핸들, 소개, 링크가 가리키는 곳, 하이라이트 이름, 고정 게시물, 그리드 맨 위 아홉 개. 프로필 윗부분과 그리드 두 줄을 찍은 캡처 한 장이면 첫 점검으로 충분하다.
 
-Do not log into Instagram on their behalf.
+사용자 대신 인스타그램에 로그인하지 않는다.
 
-## Score it
+## 채점
 
-Read `rubric.json` in this folder. Twelve items, 100 points, each with what
-full marks looks like and how it usually fails. Score every item, show the
-table, give the total. Be honest. Most profiles land in the 30s and 40s on the
-first pass and a generous score is useless.
+이 폴더의 `rubric.json`을 읽는다. 12개 항목 100점, 항목마다 만점의 모습과 흔한 실패가 있다. 항목마다 점수를 매기고, 표를 보여 주고, 합계를 낸다. 정직하게. 처음 점검한 프로필은 대개 30~40점대이고, 후한 점수는 쓸모가 없다.
 
 ```
-PROFILE SCORE  38/100
-
-  name field       2/12   name only, no words anyone searches
-  bio first line   3/12   three nouns and a coffee emoji
-  pinned three     0/10   nothing pinned
-  highlights       2/8    "Random", "Life", "2023"
-  grid legibility  4/8    six of nine covers are a face mid-sentence
+프로필 점수  38/100
+  이름 칸        2/12   이름만, 검색할 말이 없다
+  소개 첫 줄     3/12   명사 셋과 커피 이모지
+  고정 게시물     0/10   고정한 것이 없다
+  하이라이트      2/8    '일상', '기타', '2023'
+  그리드         4/8    아홉 중 여섯이 말하다 멈춘 얼굴
   ...
 ```
 
-## Then rewrite, in this order
+## 고치는 순서
 
-Fix in descending order of points lost. Do not rewrite everything at once, the
-user has to actually go and change each of these.
+잃은 점수가 큰 것부터 고친다. 한꺼번에 다 고치지 않는다. 사용자가 하나씩 직접 바꿔야 한다.
 
-**1. The name field (30 characters).** The bold line under the photo, not the
-handle. This is the field Instagram search matches against, and most accounts
-put a name in it and nothing else. Format that works:
-`{Name} | {what you do, in searched words}`. Give three options.
+**1. 이름 칸(30자).** 핸들이 아니라 사진 아래 굵은 줄. 인스타그램 검색이 이 칸을 읽는데, 대부분 이름만 넣고 끝낸다. `{이름} | {하는 일을 검색하는 말로}`. 동네 가게면 지역명: '성수 핸드드립 | 카페 오늘'. 세 가지 안을 준다.
 
-**2. Bio line one.** Who this is for and what changes. Not a job title, not
-adjectives, not a pipe-separated list of identities. The rest of the 150
-characters carries one piece of proof or one plain offer.
+**2. 소개 첫 줄.** 누구를 위한 계정이고 무엇이 달라지는지. 직함, 꾸밈말, 정체성 나열이 아니다. 나머지 150자에는 증거 하나나 분명한 제안 하나.
 
-**3. The pinned three.** Three slots, three different jobs: the best proof, the
-clearest explanation of the offer, the best introduction to the person. This is
-the highest-leverage fix on the whole profile and it takes four taps. An
-unpinned grid shows whatever was posted last, which is a coin flip.
+**3. 고정 게시물 셋.** 세 자리, 세 가지 일. 가장 좋은 증거, 파는 것을 가장 분명하게 설명하는 것, 사람을 가장 잘 소개하는 것. 프로필 전체에서 가장 효과가 큰 고침이고 탭 네 번이면 된다. 고정하지 않은 그리드는 마지막에 올린 것을 보여 줄 뿐이다.
 
-**4. Highlights.** Four to six, named for the questions a buyer asks: Pricing,
-Results, How it works, About. Not "Random". Delete the rest.
+**4. 하이라이트.** 손님이 묻는 질문으로 이름 붙인 4~6개. 가격, 후기, 이용 방법, 위치, 소개. '일상'이 아니다. 나머지는 지운다.
 
-**5. The link.** One destination that matches what the bio just promised. Five
-are allowed; two is already a menu and a menu converts worse than a door.
+**5. 링크.** 소개가 약속한 것과 맞는 목적지 하나. 5개까지 넣을 수 있지만 둘부터 메뉴이고, 메뉴는 문보다 덜 들어온다. 한국 손님이 실제로 쓰는 곳(카카오톡 채널, 네이버 예약, 스마트스토어)이면 바로 그곳으로. 우리 사이트면 `utm_source=instagram&utm_medium=social&utm_campaign=profile`을 붙인다.
 
-**6. Grid covers.** The first nine at thumbnail size. Reel covers get chosen,
-not left as whatever frame one was. Four words of text on a cover makes a grid
-readable in one glance.
+**6. 그리드 표지.** 맨 위 아홉 개를 썸네일 크기로 본다. 그리드는 3:4로 보인다. 릴스 커버는 첫 프레임에 맡기지 않고 고른다. 표지에 열 자 안팎의 글자가 있으면 그리드가 한눈에 읽힌다. `python3 ../kig-reel/safezone.py reel`이 그리드에서 잘리는 곳을 보여 준다.
 
-## Output
+## 결과
 
-Score table, then the rewrites as copy-ready blocks in fix-first order, each
-run through `/ig-human`. Re-score at the end and show the delta honestly. If
-the rewrite reaches 84 and not 98, say 84, and say what the rest needs, which
-is usually a grid, a story habit and a pinned post that does not exist yet.
-None of that is a rewrite.
+점수표, 그리고 고친 문구를 바로 붙여 넣을 수 있게, 고칠 순서대로. 모두 `/kig-human`을 거친다. 끝에 다시 채점하고 차이를 정직하게 보여 준다. 고쳐서 84점이 되었으면 98점이라고 하지 않고 84점이라고 말하고, 나머지에 무엇이 필요한지 말한다. 대개 그리드, 스토리 습관, 아직 없는 고정 게시물이다. 그건 문구를 고쳐서 되는 일이 아니다.
 
-Nothing is saved to Instagram by this skill. The user edits each field.
+이 스킬은 인스타그램에 아무것도 저장하지 않는다. 사용자가 칸마다 직접 고친다.

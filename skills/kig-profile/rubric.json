@@ -1,79 +1,43 @@
 {
-  "version": "1.0",
+  "version": "1.0-ko",
   "total": 100,
-  "note": "Twelve items. Score each honestly - a generous score helps nobody. Most first-pass profiles land in the 30s and 40s. The weighting is deliberate: the name field, the first bio line and the pinned three are worth more than the photo, because they are what a stranger who arrived from one reel actually processes before deciding to follow.",
+  "note": "12개 항목, 100점. 정직하게 채점한다. 후한 점수는 아무에게도 도움이 안 된다. 처음 점검한 프로필은 대개 30~40점대다. 이름 칸, 소개 첫 줄, 고정 게시물 셋이 사진보다 점수가 큰 것은 일부러다. 릴스 하나를 보고 넘어온 낯선 사람이 팔로우를 정하기 전에 실제로 읽는 것이 그것들이기 때문이다. 원본 instagram-agent-skill의 항목과 배점을 그대로 두고 한국 상황에 맞게 설명을 바꿨다.",
   "items": [
-    {
-      "id": "name_field",
-      "points": 12,
-      "full_marks": "The name field (30 characters, the bold line, not the handle) carries the name plus what they do in words people search: 'Dana Ruiz | Proposal templates'. This field is indexed by Instagram search and most accounts waste it on a name alone.",
-      "common_fail": "Just a name, or a name with an emoji."
-    },
-    {
-      "id": "bio_first_line",
-      "points": 12,
-      "full_marks": "Line one names who this is for and what changes for them, in their words. Not a job title, not a list of adjectives, not three emoji separated by bars.",
-      "common_fail": "'Entrepreneur | Coffee lover | Dog dad'."
-    },
-    {
-      "id": "bio_body",
-      "points": 8,
-      "full_marks": "The rest of the 150 characters carries one piece of proof or one specific offer, and reads as sentences rather than a pipe-separated list.",
-      "common_fail": "Keyword soup, or blank space."
-    },
-    {
-      "id": "pinned_three",
-      "points": 10,
-      "full_marks": "Three posts pinned to the top of the grid, doing three different jobs: the best proof, the clearest explanation of the offer, and the best introduction to the person. Not the three highest-view posts by accident.",
-      "common_fail": "Nothing pinned, so the top of the grid is whatever was posted last."
-    },
-    {
-      "id": "link",
-      "points": 8,
-      "full_marks": "One destination that matches what the bio just promised. Up to five links are allowed; more than two is a menu, and a menu converts worse than a door.",
-      "common_fail": "A link tree with eleven options, or no link at all."
-    },
-    {
-      "id": "highlights",
-      "points": 8,
-      "full_marks": "Four to six highlights named for the questions a buyer actually asks: Pricing, Results, How it works, About. Covers consistent. Nothing older than a year sitting at the front.",
-      "common_fail": "'Random', 'Life', 'Faves', or 14 highlights in no order."
-    },
-    {
-      "id": "grid_legibility",
-      "points": 8,
-      "full_marks": "The first nine covers are legible at thumbnail size and say what the account is about without a single tap. Reel covers are chosen deliberately, not left as frame one.",
-      "common_fail": "Nine covers of a face mid-word with no text."
-    },
-    {
-      "id": "photo",
-      "points": 6,
-      "full_marks": "Face fills roughly 60% of a circle that renders at about 40 pixels. Eyes visible, shot in the last two years, background not competing.",
-      "common_fail": "A full-body shot, a logo for a personal brand, or a photo taken at arm's length in a dark room."
-    },
-    {
-      "id": "handle",
-      "points": 6,
-      "full_marks": "Readable, sayable out loud, and the same handle as the other platforms. No stacked underscores or numbers standing in for letters.",
-      "common_fail": "A handle nobody can spell after hearing it once."
-    },
-    {
-      "id": "category_contact",
-      "points": 6,
-      "full_marks": "Professional account with a category that matches the offer, and contact buttons that work. Email that is checked, not the one from 2019.",
-      "common_fail": "Personal account, so there are no insights and no contact button."
-    },
-    {
-      "id": "recent_activity",
-      "points": 10,
-      "full_marks": "Posted in the last seven days and replied to comments on the most recent post. An account that last posted in March reads as closed.",
-      "common_fail": "A five-week gap, or a wall of unanswered comments."
-    },
-    {
-      "id": "story_presence",
-      "points": 6,
-      "full_marks": "A story up right now, or at least most days. It is the difference between a profile and a person.",
-      "common_fail": "No ring, ever."
-    }
+    {"id": "name_field", "label": "이름 칸", "points": 12,
+     "full_marks": "이름 칸(굵은 글씨, 30자, 핸들 아님)에 이름과 하는 일을 사람들이 검색하는 말로 넣는다: '김하늘 | 성수 필라테스', '오늘의집밥 | 10분 자취 요리'. 인스타그램 검색은 이 칸을 읽는다. 동네 가게라면 지역명을 넣는다. 한국어와 영어 중 사람들이 실제로 치는 쪽을 쓴다.",
+     "common_fail": "이름만 있거나 이름에 이모지만 붙어 있다."},
+    {"id": "bio_first_line", "label": "소개 첫 줄", "points": 12,
+     "full_marks": "첫 줄이 누구를 위한 계정이고 그 사람에게 무엇이 달라지는지 그 사람의 말로 말한다. 직함, 꾸밈말 목록, 이모지 셋을 세로줄로 나눈 것이 아니다.",
+     "common_fail": "'디자이너 | 커피 좋아함 | 강아지 집사'."},
+    {"id": "bio_body", "label": "소개 나머지", "points": 8,
+     "full_marks": "150자의 나머지가 증거 하나나 구체적인 제안 하나를 담고, 세로줄 목록이 아니라 문장으로 읽힌다.",
+     "common_fail": "키워드 나열이거나 비어 있다."},
+    {"id": "pinned_three", "label": "고정 게시물 셋", "points": 10,
+     "full_marks": "그리드 맨 위에 세 게시물을 고정했고 셋의 일이 다르다: 가장 좋은 증거, 무엇을 파는지 가장 분명한 설명, 사람을 가장 잘 소개하는 게시물. 우연히 조회수가 가장 높았던 셋이 아니다.",
+     "common_fail": "아무것도 고정하지 않아 그리드 맨 위가 그냥 최근 게시물이다."},
+    {"id": "link", "label": "링크", "points": 8,
+     "full_marks": "소개가 약속한 것과 맞는 목적지 하나. 링크는 5개까지 넣을 수 있지만 둘부터는 메뉴이고, 메뉴는 문보다 덜 들어온다. 우리 사이트면 UTM을 붙여 어디서 왔는지 본다. 카카오톡 채널이나 네이버 예약처럼 한국 손님이 실제로 쓰는 곳이면 그곳으로 바로 보낸다.",
+     "common_fail": "링크 모음 페이지에 선택지 11개, 또는 링크가 없다."},
+    {"id": "highlights", "label": "하이라이트", "points": 8,
+     "full_marks": "손님이 실제로 묻는 질문으로 이름 붙인 4~6개: 가격, 후기, 이용 방법, 위치, 소개. 표지가 통일되어 있다. 1년 넘은 것이 앞에 있지 않다.",
+     "common_fail": "'일상', '기타', '추억', 또는 순서 없는 14개."},
+    {"id": "grid_legibility", "label": "그리드", "points": 8,
+     "full_marks": "맨 위 아홉 개의 표지가 썸네일 크기(3:4)에서도 읽히고, 한 번도 누르지 않아도 무슨 계정인지 말해 준다. 릴스 커버를 첫 프레임에 맡기지 않고 골랐다.",
+     "common_fail": "말하는 중간에 멈춘 얼굴 아홉 개, 글자 없음."},
+    {"id": "photo", "label": "프로필 사진", "points": 6,
+     "full_marks": "약 40px로 보이는 원 안에 얼굴이 60%쯤 찬다. 눈이 보이고, 2년 안에 찍었고, 배경이 다투지 않는다. 가게·브랜드 계정은 작게 보여도 알아보는 로고.",
+     "common_fail": "전신 사진, 개인 브랜드인데 로고, 어두운 방에서 팔 길이로 찍은 사진."},
+    {"id": "handle", "label": "핸들", "points": 6,
+     "full_marks": "읽히고, 소리 내어 말할 수 있고, 다른 플랫폼과 같은 핸들. 밑줄 겹치기나 글자 대신 숫자가 없다.",
+     "common_fail": "한 번 듣고는 아무도 못 치는 핸들."},
+    {"id": "category_contact", "label": "카테고리·연락 버튼", "points": 6,
+     "full_marks": "프로페셔널 계정이고, 하는 일에 맞는 카테고리, 작동하는 연락 버튼. 확인하는 이메일, 가게라면 전화·길찾기 버튼.",
+     "common_fail": "개인 계정이라 인사이트도 연락 버튼도 없다."},
+    {"id": "recent_activity", "label": "최근 활동", "points": 10,
+     "full_marks": "7일 안에 올렸고, 가장 최근 게시물의 댓글에 답했다. 3월에 마지막으로 올린 계정은 문 닫은 가게처럼 읽힌다.",
+     "common_fail": "5주 공백, 또는 답 없는 댓글 더미."},
+    {"id": "story_presence", "label": "스토리", "points": 6,
+     "full_marks": "지금 스토리가 올라가 있거나, 적어도 대부분의 날에 올린다. 프로필과 사람의 차이다.",
+     "common_fail": "프로필 사진에 테두리가 생긴 적이 없다."}
   ]
 }
